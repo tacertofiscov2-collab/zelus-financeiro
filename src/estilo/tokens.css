@@ -1,0 +1,46 @@
+/* Tokens base (gosto-fernando). Ajustar por projeto: --destaque e a fonte. */
+:root {
+  --fundo: #fbfbfa;
+  --superficie: #ffffff;
+  --borda: #e7e6e3;
+  --texto: #1c1c1a;
+  --texto-suave: #6b6a66;
+  --texto-fraco: #9a9893;
+
+  --destaque: #1f6f5c;
+  --destaque-texto: #ffffff;
+  --destaque-suave: #e6f0ed;
+
+  --erro: #b3261e;
+  --sucesso: #1f6f43;
+  --aviso: #8a5a00;
+
+  --fonte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --raio-sm: 6px;
+  --raio: 10px;
+  --raio-lg: 14px;
+  --sombra: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  --rapido: 150ms;
+  --normal: 220ms;
+  --curva: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #121211;
+    --superficie: #1a1a19;
+    --borda: #2a2a28;
+    --texto: #ededeb;
+    --texto-suave: #a3a29e;
+    --texto-fraco: #74736f;
+    --destaque: #5fb59f;
+    --destaque-texto: #0d1f1a;
+    --destaque-suave: #1b2c27;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --rapido: 0ms; --normal: 0ms; }
+}

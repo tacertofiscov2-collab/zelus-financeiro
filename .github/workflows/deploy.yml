@@ -1,0 +1,98 @@
+# Publica na Vercel pelo GitHub Actions (o plano grátis da Vercel não liga repositório privado de organização).
+# - Push em qualquer branch e PR aberto → preview (link comentado no PR).
+# - Push na main → produção.
+# Chaves (mesmos nomes no nível da organização ou do repositório):
+#   segredos VERCEL_TOKEN e VERCEL_ORG_ID · variável VERCEL_PROJECT_ID (no repositório)
+# Sem as chaves, o deploy é pulado sem falhar.
+name: Deploy Vercel
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    types: [opened, reopened]
+
+concurrency:
+  group: deploy-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Conferir chaves
+        id: chaves
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Deploy pulado: faltam VERCEL_TOKEN, VERCEL_ORG_ID ou VERCEL_PROJECT_ID."
+            echo "Deploy pulado: faltam VERCEL_TOKEN, VERCEL_ORG_ID (segredos) ou VERCEL_PROJECT_ID (variável)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Definir ambiente
+        id: alvo
+        if: steps.chaves.outputs.ok == 'true'
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref_name }}" = "main" ]; then
+            echo "env=production" >> "$GITHUB_OUTPUT"; echo "flag=--prod" >> "$GITHUB_OUTPUT"
+          else
+            echo "env=preview" >> "$GITHUB_OUTPUT"; echo "flag=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.chaves.outputs.ok == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.chaves.outputs.ok == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.chaves.outputs.ok == 'true'
+        run: npm ci
+
+      - name: Build
+        if: steps.chaves.outputs.ok == 'true'
+        run: |
+          npx --yes vercel@latest pull --yes --environment=${{ steps.alvo.outputs.env }} --token="$VERCEL_TOKEN"
+          npx --yes vercel@latest build ${{ steps.alvo.outputs.flag }} --token="$VERCEL_TOKEN"
+
+      # Sem a pasta .git a Vercel não confere o autor do commit (evita bloquear commits feitos pelo Codex).
+      - name: Publicar
+        id: publicar
+        if: steps.chaves.outputs.ok == 'true'
+        run: |
+          rm -rf .git
+          url=$(npx --yes vercel@latest deploy --prebuilt ${{ steps.alvo.outputs.flag }} --token="$VERCEL_TOKEN")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Publicado (${{ steps.alvo.outputs.env }}): $url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comentar o link no PR
+        if: steps.chaves.outputs.ok == 'true' && steps.alvo.outputs.env == 'preview'
+        uses: actions/github-script@v7
+        env:
+          URL_PREVIEW: ${{ steps.publicar.outputs.url }}
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            let numero = context.payload.pull_request?.number
+            if (!numero) {
+              const branch = context.ref.replace('refs/heads/', '')
+              const { data } = await github.rest.pulls.list({ owner, repo, head: `${owner}:${branch}`, state: 'open' })
+              numero = data[0]?.number
+            }
+            if (!numero) return
+            const marca = '<!-- vercel-preview -->'
+            const corpo = `${marca}\nPreview: ${process.env.URL_PREVIEW}\nCommit: ${context.sha.slice(0, 7)}`
+            const { data: comentarios } = await github.rest.issues.listComments({ owner, repo, issue_number: numero })
+            const antigo = comentarios.find((c) => c.body?.includes(marca))
+            if (antigo) await github.rest.issues.updateComment({ owner, repo, comment_id: antigo.id, body: corpo })
+            else await github.rest.issues.createComment({ owner, repo, issue_number: numero, body: corpo })

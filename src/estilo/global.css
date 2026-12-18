@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Liga os tokens às classes do Tailwind: bg-fundo, text-texto, border-borda, bg-destaque... */
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-borda: var(--borda);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-texto-fraco: var(--texto-fraco);
+  --color-destaque: var(--destaque);
+  --color-destaque-texto: var(--destaque-texto);
+  --color-destaque-suave: var(--destaque-suave);
+  --color-erro: var(--erro);
+  --color-sucesso: var(--sucesso);
+  --color-aviso: var(--aviso);
+  --font-sans: var(--fonte);
+  --radius-sm: var(--raio-sm);
+  --radius-md: var(--raio);
+  --radius-lg: var(--raio-lg);
+}
+
+html {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  line-height: 1.5;
+}
+
+/* Inputs com 16px ou mais evitam zoom automático no iOS */
+input, select, textarea {
+  font-size: 16px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 2px;
+}
