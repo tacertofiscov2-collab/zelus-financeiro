@@ -6,7 +6,7 @@ Marque [x] ao terminar cada item e atualize ESTADO.md. Um commit por item.
 - [x] Marca, ícones, tokens, index.html, manifest
 - [x] BRIEF.md com telas e regras
 - [x] Migration `supabase/migrations/0001_zelus.sql`
-- [ ] Regras de dinheiro em `src/dominio/` + testes (vitest)
+- [x] Regras de dinheiro em `src/dominio/` + testes (vitest) — 21 testes passando
 - [ ] Cliente Supabase (`src/dados/supabase.ts`) + sessão/empresa (`src/dados/sessao.tsx`) + `.env.example`
 
 ## Telas (uma por commit; mobile 390px primeiro)
