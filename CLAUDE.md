@@ -1,6 +1,7 @@
-# <Nome do projeto>
+# Zelus Financeiro
 
-<O que é, em 2 linhas.> Porte: <P | M | G> (<motivo>).
+Web app (PWA) de controle financeiro da Zelus Planejados (marcenaria, 2 sócios): obras, gastos, recebimentos, metas e acerto entre sócios.
+Porte: M (login + banco, ~14 telas, Realtime). Brief: BRIEF.md. Retomar: ESTADO.md e PROXIMOS-PASSOS.md.
 
 Siga as skills leitura-economica, edicao-cirurgica e fluxo-pro. Comece lendo ESTADO.md e MAPA.md; abra código só pelo caminho que eles indicarem.
 

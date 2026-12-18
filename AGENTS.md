@@ -1,12 +1,12 @@
-# <Nome do projeto>
+# Zelus Financeiro
 
 As regras gerais do Fernando estão no AGENTS.md global do Codex. Aqui fica só o que é deste projeto.
 
 ## O que é
-<2 linhas: problema e público>. Detalhes no BRIEF.md.
+Controle financeiro da Zelus Planejados (marcenaria de 2 sócios que anotavam tudo no papel): obras com sinal e parcelas, gastos, contas, metas e acerto entre sócios. Detalhes no BRIEF.md. Retomar por ESTADO.md e PROXIMOS-PASSOS.md.
 
 ## Porte
-<P | M | G> — <motivo em 1 linha> (critério na skill kit-mvp)
+M — login + banco (Supabase), ~14 telas, 2 usuários, Realtime (critério na skill kit-mvp)
 
 ## Comandos
 - Instalar: `npm install`
@@ -33,3 +33,8 @@ As regras gerais do Fernando estão no AGENTS.md global do Codex. Aqui fica só 
 
 ## Regras aprendidas neste projeto
 - (erro que aconteceu 2 vezes aqui vira linha aqui)
+
+## Regras deste projeto
+- Dinheiro sempre em centavos (inteiro). Cálculos só pelas funções de `src/dominio/` (testadas); tela nunca soma na mão.
+- Quase tudo é opcional: nunca travar por falta de dado.
+- Design decidido em `src/estilo/tokens.css` e BRIEF.md: não gerar alternativas.

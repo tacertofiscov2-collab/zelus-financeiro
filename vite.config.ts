@@ -11,7 +11,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
+      includeAssets: ['favicon-32.png', 'icons/apple-touch-icon.png', 'marca/logo.png'],
       manifest: {
         name: APP.nome,
         short_name: APP.nomeCurto,
@@ -21,8 +21,8 @@ export default defineConfig({
         scope: '/',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#fbfbfa',
-        theme_color: '#fbfbfa',
+        background_color: '#faf8f5',
+        theme_color: '#faf8f5',
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
