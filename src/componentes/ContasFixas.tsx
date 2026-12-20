@@ -153,7 +153,7 @@ function ConteudoConta({ conta, fechar, funcionario }: { conta: ContaFixa | null
     return (
       <div className="flex min-h-0 flex-1 flex-col">
         {topo(conta ? (funcionario ? 'Salário' : 'Valor') : funcionario ? 'Novo funcionário' : 'Nova conta fixa', conta ? () => setPasso('detalhes') : undefined)}
-        <div className="flex min-h-0 flex-1 flex-col px-lado pb-[max(env(safe-area-inset-bottom),12px)]">
+        <div className="flex min-h-0 flex-auto flex-col px-lado pb-[max(env(safe-area-inset-bottom),12px)]">
           <p className="text-center text-texto-suave">{conta ? 'Vale dali para a frente. Os meses já lançados não mudam.' : funcionario ? 'Quanto é o salário por mês?' : 'Quanto é por mês? Se o valor muda, coloque o de costume.'}</p>
           <EntradaValor inicial={valor || undefined} aoMudar={setValor} cor="saida" substituir />
           <div className="pt-3">

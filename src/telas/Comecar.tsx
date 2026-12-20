@@ -31,7 +31,7 @@ export function Comecar() {
 
   return (
     <Layout abas={false}>
-      <div className="flex min-h-full flex-col px-6 pt-[max(env(safe-area-inset-top),24px)] pb-[max(env(safe-area-inset-bottom),16px)]">
+      <div className="flex h-full flex-col px-6 pt-[max(env(safe-area-inset-top),24px)] pb-[max(env(safe-area-inset-bottom),16px)]">
         {passo === 'empresa' ? <PassoEmpresa antesDeCriar={() => setCriando(true)} criou={() => setPasso('convidar')} falhou={() => setCriando(false)} /> : null}
         {passo === 'convidar' ? <PassoConvidar avancar={() => setPasso('caixa')} /> : null}
         {passo === 'caixa' ? <PassoCaixa concluir={() => setPasso('extrato')} /> : null}
@@ -241,7 +241,7 @@ function PassoCaixa({ concluir }: { concluir: () => void }) {
     if (ok) concluir()
   }
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="flex min-h-0 flex-auto flex-col">
       <h1 className="pt-4 font-titulo text-[30px] leading-tight">Quanto a {empresa?.nome ?? 'empresa'} tem em caixa hoje?</h1>
       <p className="mt-2 text-texto-suave">O que tem no banco e em dinheiro, hoje. É a partir daqui que o app conta o caixa.</p>
       <EntradaValor aoMudar={setValor} />

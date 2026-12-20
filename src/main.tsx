@@ -10,6 +10,20 @@ import { AvisosProvider } from './componentes/Avisos'
 import { ouvirInstalacao } from './dados/instalacao'
 import './estilo/global.css'
 
+// No Safari, a barra e o teclado do sistema podem mudar a área visível sem redimensionar a janela.
+const visor = window.visualViewport
+function ajustarVisor() {
+  const altura = visor?.height || window.innerHeight
+  const raiz = document.documentElement
+  raiz.style.setProperty('--altura-visivel', `${altura}px`)
+  raiz.style.setProperty('--topo-visivel', `${visor?.offsetTop ?? 0}px`)
+  raiz.toggleAttribute('data-baixa', altura <= 600)
+}
+ajustarVisor()
+window.addEventListener('resize', ajustarVisor)
+visor?.addEventListener('resize', ajustarVisor)
+visor?.addEventListener('scroll', ajustarVisor)
+
 ouvirInstalacao()
 
 createRoot(document.getElementById('root')!).render(

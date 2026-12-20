@@ -37,7 +37,7 @@ export function Folha({ aberta, fechar, titulo, cheia = false, children, rotulo 
   return createPortal(
     <AnimatePresence>
       {aberta ? (
-        <div className="fixed inset-0 z-40 flex justify-center">
+        <div className="fixed inset-x-0 top-[var(--topo-visivel)] z-40 h-[var(--altura-visivel)] flex justify-center">
           <motion.div
             className="absolute inset-0 bg-[#171513]/35"
             initial={{ opacity: 0 }}
@@ -52,21 +52,21 @@ export function Folha({ aberta, fechar, titulo, cheia = false, children, rotulo 
             aria-modal="true"
             aria-label={rotulo ?? titulo}
             tabIndex={-1}
-            className={`absolute bottom-0 flex w-full max-w-[440px] flex-col bg-fundo shadow-[var(--sombra-folha)] outline-none ${cheia ? 'top-0' : 'max-h-[92dvh] rounded-t-[22px]'}`}
+            className={`absolute bottom-0 flex w-full max-w-[440px] flex-col bg-fundo shadow-[var(--sombra-folha)] outline-none ${cheia ? 'top-0' : 'max-h-[92%] baixa:max-h-full rounded-t-[22px]'}`}
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'tween', ease: [0.2, 0, 0, 1], duration: 0.28 }}
           >
             {titulo ? (
-              <div className="flex shrink-0 items-center justify-between px-5 pt-5 pb-2">
+              <div className="flex shrink-0 items-center justify-between px-5 pt-5 pb-2 baixa:pt-3">
                 <h2 className="font-titulo text-[22px] leading-tight">{titulo}</h2>
                 <button onClick={fechar} aria-label="Fechar" className="-mr-2 flex size-11 items-center justify-center rounded-full text-texto-suave active:bg-destaque-suave">
                   <X size={22} strokeWidth={1.75} />
                 </button>
               </div>
             ) : null}
-            <div className={`flex min-h-0 flex-1 flex-col ${cheia ? '' : 'overflow-y-auto px-5 pb-[max(env(safe-area-inset-bottom),20px)]'}`}>{children}</div>
+            <div className={`sem-barra flex min-h-0 flex-auto flex-col overflow-y-auto overscroll-contain ${cheia ? '' : 'px-5 pb-[max(env(safe-area-inset-bottom),20px)] baixa:pb-[max(env(safe-area-inset-bottom),12px)]'}`}>{children}</div>
           </motion.div>
         </div>
       ) : null}

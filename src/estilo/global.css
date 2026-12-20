@@ -33,6 +33,16 @@
   --spacing-fim: var(--esp-fim);
 }
 
+@custom-variant baixa (html[data-baixa] &);
+
+/* Quatro fileiras de 44px mais os três vãos do Teclado. */
+html {
+  --min-teclado: calc(4 * 44px + 3 * 8px);
+}
+html[data-baixa] {
+  --min-teclado: calc(4 * 44px + 3 * 4px);
+}
+
 html {
   background: var(--fundo);
   color: var(--texto);
@@ -44,7 +54,7 @@ html {
 
 body {
   margin: 0;
-  min-height: 100dvh;
+  min-height: var(--altura-visivel);
   line-height: 1.5;
   overscroll-behavior-y: none;
 }

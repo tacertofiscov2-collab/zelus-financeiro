@@ -78,7 +78,7 @@ function Conteudo({ fechar, sugestao, editando, escolhendoPrazo, setEscolhendoPr
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="flex min-h-0 flex-auto flex-col">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1">
         <span className="text-[15px] text-texto-suave">Vendas de {inicio === h ? 'hoje' : dataCurta(inicio)} até</span>
         <button

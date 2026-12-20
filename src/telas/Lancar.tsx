@@ -32,7 +32,7 @@ export function Lancar() {
         rotuloBotao={rotuloLancar}
         aoConfirmar={confirmar}
         topo={
-          <div className="mt-[env(safe-area-inset-top)] flex h-14 shrink-0 items-center justify-between px-5 [@media(max-height:600px)]:h-12">
+          <div className="mt-[env(safe-area-inset-top)] flex h-14 shrink-0 items-center justify-between px-5 baixa:h-11">
             <div className="flex items-center gap-2.5">
               <img src="/marca/z.svg" alt="Zelus" className="h-7 w-auto" />
               {exemplo ? <span className="rounded-full bg-destaque-suave px-2.5 py-1 text-[12px] font-semibold text-texto-suave">Exemplo</span> : null}

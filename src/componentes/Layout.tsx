@@ -8,7 +8,7 @@ type Props = { children: ReactNode; abas?: boolean; rolagem?: boolean }
 // A tela inteira tem a altura da janela; quem rola é só o conteúdo.
 export function Layout({ children, abas = true, rolagem = true }: Props) {
   return (
-    <div className="mx-auto flex h-dvh w-full max-w-[440px] flex-col bg-fundo min-[480px]:border-x min-[480px]:border-borda">
+    <div className="mx-auto flex h-[var(--altura-visivel)] w-full max-w-[440px] flex-col bg-fundo min-[480px]:border-x min-[480px]:border-borda">
       <main className={`sem-barra flex min-h-0 flex-1 flex-col ${rolagem ? 'overflow-y-auto overscroll-contain [&>*]:shrink-0' : 'overflow-hidden'}`}>{children}</main>
       {abas ? <BarraAbas /> : null}
     </div>

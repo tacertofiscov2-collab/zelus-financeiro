@@ -26,13 +26,12 @@ function ConteudoSaldo({ fechar }: { fechar: () => void }) {
     if (!empresa) return
     if (await salvarEmpresa({ nome: empresa.nome, saldoInicial: saldoInicial ?? null })) fechar()
   }
-  // Acima de 600px de altura o teclado encolhe para caber sem rolar; abaixo disso a folha rola de verdade.
   return (
-    <div className="flex flex-col [@media(min-height:601px)]:min-h-0 [@media(min-height:601px)]:flex-1">
+    <div className="flex min-h-0 flex-auto flex-col">
       <p className="pt-1 text-[15px] text-texto-suave">Quanto a empresa tinha no começo do dia escolhido. O caixa conta a partir dele.</p>
       <button
         onClick={() => setEscolhendo(true)}
-        className="mt-4 inline-flex min-h-10 items-center gap-1.5 self-start rounded-full border border-borda px-3.5 text-[15px] active:bg-destaque-suave"
+        className="mt-4 baixa:mt-2 inline-flex min-h-10 items-center gap-1.5 self-start rounded-full border border-borda px-3.5 text-[15px] active:bg-destaque-suave"
       >
         <CalendarDays size={17} strokeWidth={1.75} />
         {data === h ? 'Hoje' : data === somarDias(h, -1) ? 'Ontem' : dataCurta(data)}
