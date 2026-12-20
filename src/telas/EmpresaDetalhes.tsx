@@ -10,7 +10,7 @@ import { EditarLancamento } from '../componentes/EditarLancamento'
 import { CartaoContasFixas, FolhaPagarFixa } from '../componentes/ContasFixas'
 import { FolhaMeta } from '../componentes/FolhaMeta'
 import { BarrasMeses } from '../componentes/BarrasMeses'
-import { FolhaSaldo } from './Ajustes'
+import { FolhaSaldo } from '../componentes/FolhaSaldo'
 import { BarraMeta } from './Empresa'
 import { useLoja } from '../estado/Loja'
 import {
