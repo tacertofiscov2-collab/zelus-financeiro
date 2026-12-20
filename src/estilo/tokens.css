@@ -1,54 +1,53 @@
-/* Tokens do Zelus Financeiro — direção visual a partir do logo (preto + bege). Não gerar alternativas. */
+/* Tokens da Zelus: creme da marca, tinta quase preta como destaque, verde para entrada e vermelho para saída. */
 :root {
-  --fundo: #faf8f5;
-  --superficie: #ffffff;
-  --borda: #e8e3dc;
-  --texto: #1c1b19;
-  --texto-suave: #6b6660;
-  --texto-fraco: #9b958d;
+  color-scheme: light;
 
-  /* Destaque único: o preto do logo (botão principal, aba ativa, botão +) */
-  --destaque: #1c1b19;
-  --destaque-texto: #ffffff;
-  --destaque-suave: #efe6da;
-  --marca-bege: #e0d0bf; /* só tela de entrar e ícone */
+  --fundo: #f5f0e8;
+  --superficie: #fbf8f3;
+  --borda: #e3dacd;
+  --borda-forte: #cfc4b4;
+  --texto: #171513;
+  --texto-suave: #6f675d;
+  --texto-fraco: #a0978b;
 
-  /* Estados: verde só para dinheiro que entrou; vermelho só para atraso/erro */
-  --entrou: #1f6f43;
-  --erro: #b3261e;
-  --sucesso: #1f6f43;
+  /* Uma cor de destaque só: a tinta do logo */
+  --destaque: #171513;
+  --destaque-texto: #f5f0e8;
+  --destaque-suave: #ebe3d7;
+  --bege: #decfbe;
+
+  /* Dinheiro: entrada sempre verde, saída sempre vermelha (vermelho próprio, diferente do erro). 5,5:1 no fundo. */
+  --entrada: #2f6b4e;
+  --saida: #b8262b;
+  --erro: #a33a2c;
+  /* Situação: a pagar / a receber em ocre; atrasado em laranja queimado, numa etiqueta. */
+  --atrasado: #8f4300;
+  --atrasado-fundo: #f2e0cc;
+  --sucesso: #2f6b4e;
   --aviso: #8a5a00;
 
-  --fonte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte-titulo: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
 
-  --raio-sm: 6px;
-  --raio: 10px;
-  --raio-lg: 14px;
-  --sombra: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --sombra-folha: 0 -8px 24px rgba(0, 0, 0, 0.08);
+  --raio-sm: 8px;
+  --raio: 12px;
+  --raio-lg: 18px;
+  --sombra: 0 1px 2px rgba(23, 21, 19, 0.06);
+  --sombra-folha: 0 -8px 32px rgba(23, 21, 19, 0.12);
 
   --rapido: 150ms;
   --normal: 220ms;
   --curva: cubic-bezier(0.2, 0, 0, 1);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fundo: #121211;
-    --superficie: #1a1a19;
-    --borda: #2a2a28;
-    --texto: #ededeb;
-    --texto-suave: #a3a29e;
-    --texto-fraco: #74736f;
-    --destaque: #ededeb;
-    --destaque-texto: #121211;
-    --destaque-suave: #24221f;
-    --marca-bege: #2a2622;
-    --entrou: #5fb58a;
-    --erro: #ef6b62;
-    --sucesso: #5fb58a;
-    --aviso: #d9a441;
-  }
+  --barra-abas: 64px;
+
+  /* Escala única de espaço: 32px entre seções, 12px do título ao conteúdo, 16px entre itens
+     de um cartão, 20px nas laterais e 32px de respiro no fim de toda tela que rola. */
+  --esp-secao: 32px;
+  --esp-titulo: 12px;
+  --esp-item: 16px;
+  --esp-lado: 20px;
+  --esp-fim: 32px;
 }
 
 @media (prefers-reduced-motion: reduce) {

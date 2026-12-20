@@ -1,13 +1,15 @@
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { Layout } from '../componentes/Layout'
+import { Botao } from '../componentes/Botao'
 
 export function NaoEncontrado() {
+  const navegar = useNavigate()
   return (
-    <Layout>
-      <div className="flex flex-col gap-3 pt-10">
-        <h1 className="text-2xl font-semibold">Página não encontrada</h1>
+    <Layout abas={false}>
+      <div className="flex flex-col gap-3 px-5 pt-[max(env(safe-area-inset-top),40px)]">
+        <h1 className="font-titulo text-[30px] leading-tight">Página não encontrada</h1>
         <p className="text-texto-suave">O endereço pode ter mudado ou estar digitado errado.</p>
-        <Link to="/" className="min-h-11 font-medium text-destaque underline underline-offset-4">Voltar ao início</Link>
+        <Botao className="mt-6" onClick={() => navegar('/', { replace: true })}>Ir para o início</Botao>
       </div>
     </Layout>
   )

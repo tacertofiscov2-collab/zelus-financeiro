@@ -1,48 +1,58 @@
-# BRIEF — Zelus Financeiro
-
-Porte: **M** (login + banco, ~14 telas, 2 usuários, Realtime).
+# Zelus Financeiro
 
 ## Problema
-A Zelus Planejados (marcenaria de móveis planejados, Divinópolis/MG) tem 2 sócios que controlam o dinheiro no papel. Não sabem o lucro de cada obra, o que têm a receber, o que vence, quanto cada um tirou ou pagou do bolso, nem se vão bater as metas do ano.
+Os dois sócios da Zelus Planejados (marcenaria de planejados pequena: um galpão, uma máquina) anotam o financeiro em papel, esquecem lançamentos e não sabem quem lançou o quê.
 
-## Público
-Os 2 sócios, no celular, na oficina. Meta de uso: lançar algo em menos de 10 segundos. Sem monetização.
+## Quem usa (e quem paga)
+Os dois sócios da Zelus, no celular, muitas vezes no galpão ou na loja de material / Ninguém paga (projeto interno).
 
-## Princípio
-Quase tudo é opcional. Obrigatório só o mínimo (conta: nome, e-mail, senha; lançamento: valor; obra: título; meta: tipo e valor). O app funciona com o que eles preencherem e nunca trava por falta de dado. Onde faltar informação, a tela mostra o que tem e uma linha curta dizendo o que preencher para ver mais.
+## Promessa
+Abrir, digitar o valor e lançar, como numa calculadora. O app separa entradas, saídas e quem lançou, e mostra o caixa e o que vem pela frente.
 
-## Fluxo principal
-Lançar gasto/recebimento → ver na Início o caixa, a previsão, o que vence e a meta → ver o lucro de cada obra.
+## Hipótese que o MVP testa
+Se lançar for tão rápido quanto anotar no papel, os dois param de usar o papel em uma semana.
 
-## Telas (ordem de construção)
-Navegação fixa no rodapé: Início · Obras · [+] · Contas · Mais. O [+] (círculo preto 48px) abre a folha "Lançar" de qualquer tela. Ícones Lucide de contorno, com rótulo.
+## Fluxo principal (passo a passo)
+1. Abre o app: já cai no teclado de lançar.
+2. Digita o valor (pode somar: 480 + 120), escolhe saída ou entrada; categoria, descrição e data são opcionais.
+3. Toca em Lançar. O lançamento fica no nome de quem usa aquele celular.
+4. Em Lançamentos e Resumo, vê o mês, o caixa, a projeção e quanto cada sócio lançou.
 
-1. **Entrar / Criar conta** — fundo `--marca-bege`, logo 112px, formulário em folha branca. Abas Entrar | Criar conta. Criar: nome, e-mail, senha (mín. 6). Entrar: e-mail, senha, "Esqueci a senha".
-2. **Primeiro acesso** (conta sem empresa) — "Criar a empresa" (nome já preenchido "Zelus Planejados") ou "Tenho um código de convite" (6 caracteres).
-3. **Início** — logo 28px no topo; Caixa hoje (32px) + "Previsto em 30 dias"; Este mês (Entrou verde, Saiu, Sobrou + barra; toque → Relatório); Meta ativa mais próxima do fim (barra, "Faltam R$ X · R$ Y por mês", "No ritmo atual: R$ Z até 31/12"); Próximos 7 dias (atrasados no topo em vermelho, "atrasado há X dias"); Obras em andamento; Últimos 5 lançamentos com quem lançou ("Carlos · há 2 h") e "Ver tudo" → Extrato. Sem cards em volta de tudo.
-4. **Lançar** (folha de baixo) — abas Gasto | Recebimento | Sócio. Valor grande com máscara de centavos (único obrigatório). Gasto: categoria em chips, "De qual obra? (opcional)", "Quem pagou?" Caixa da empresa | sócio 1 | sócio 2, data com setas ±1 dia, "Já foi pago?" Sim | A pagar (+ vencimento), observação, comprovante (foto). Recebimento: parcelas em aberto para marcar recebida, ou entrada avulsa. Sócio: Retirada | Aporte | Reembolso + qual sócio. Salvar → aviso "Lançado" com Desfazer (5 s).
-5. **Obras** — abas Em andamento | Entregues; busca; título, cliente, barra recebido/total, lucro (ou "—").
-6. **Nova/editar obra** — título obrigatório; cliente, telefone, valor fechado, custo previsto, entrega prevista, observação opcionais; seção recolhida "Combinar pagamento (opcional)": sinal (% ou R$) + nº de parcelas + 1º vencimento → parcelas editáveis antes de salvar.
-7. **Obra (detalhe)** — valor fechado, recebido, falta receber (barra); lucro e margem; previsto × realizado; aviso "A oficina está bancando R$ X desta obra"; abas Parcelas | Gastos; status; WhatsApp do cliente (wa.me).
-8. **Contas** — abas A receber | A pagar; grupos Atrasadas, Esta semana, Este mês, Depois, Sem data; marcar pago/recebido com 1 toque (com desfazer).
-9. **Mais** — Metas, Sócios, Extrato, Relatório do mês, Ajustes, Sair.
-10. **Metas** — abas Ativas | Concluídas; nova meta: tipo (Faturamento | Lucro | Guardar em caixa), valor, até quando (padrão 31/12), nome opcional.
-11. **Sócios** — por período: retirou, aportou, pagou do bolso, a reembolsar; com divisão preenchida, quanto cada um deveria ter retirado; "Registrar reembolso".
-12. **Extrato** — tudo agrupado por dia, com quem pagou e quem lançou; filtros; editar; excluir com confirmação.
-13. **Relatório do mês** — Entrou, Saiu, Sobrou; saídas por categoria (barras horizontais); obras entregues com lucro; "Exportar planilha (CSV)".
-14. **Ajustes** — nome da empresa; saldo em caixa no início (opcional); divisão do lucro (opcional); "Convidar sócio" (código + "Enviar pelo WhatsApp"); categorias; contas fixas do mês; meu nome; trocar senha.
+## Telas
+| Tela | Para quê | Ação principal |
+|---|---|---|
+| Boas-vindas | Entrar ou criar o acesso da empresa | Criar acesso da empresa |
+| Criar acesso / Entrar | E-mail e senha da empresa (um acesso para os dois) | Continuar / Entrar |
+| Começar (3 passos) | Sócios (nome e função), quem usa este celular, caixa de hoje | Continuar |
+| Lançar | Teclado de lançamento rápido | Lançar |
+| Lançamentos | Lista do mês por dia, filtro por tipo e por sócio | Abrir e editar um lançamento |
+| Editar lançamento | Mesmo teclado, com quem lançou e quando | Salvar / Marcar como pago ou recebido |
+| Resumo | Caixa hoje, próximos 30/60/90 dias, mês por categoria e por sócio | Trocar o mês |
+| Importar extrato | Colar o extrato do banco (ou OFX/CSV), revisar e importar | Importar |
+| Ajustes | Empresa, sócios, este celular, saldo inicial, planilha, instalar, sair | — |
 
-Toda tela: vazio com 1 ação clara, carregando (esqueleto), erro ("Tentar de novo"). Textos curtos em PT-BR ("Entrou", "Saiu", "Sobrou", "A receber", "A pagar"), sem emoji, sem ícone decorativo, sem Title Case, sem gradiente, sem badges.
+## O que a IA faz
+Nada neste MVP. A categoria do extrato é sugerida por palavras-chave.
 
-## Regras de dinheiro
-Estão implementadas e testadas em `src/dominio/` (fonte da verdade). Resumo:
-- Valores sempre em **centavos** (inteiro). Fuso America/Sao_Paulo.
-- Gasto pago do bolso do sócio não sai do caixa: é custo e vira dívida da empresa com o sócio até um reembolso.
-- Retirada, aporte e reembolso não contam como gasto.
-- Obra cancelada sai de todos os totais.
+## Dados/integrações
+- Lançamentos, sócios e acesso — MOCK na prévia: ficam no aparelho (localStorage), atrás de uma camada de dados pronta para o Supabase (`supabase/schema.sql`).
+- Dados pessoais: nome dos sócios e e-mail da empresa.
 
-## Fora do v1
-Impostos calculados (imposto entra como gasto na categoria "Impostos"), orçamento com cálculo de chapas, plano de corte, estoque, NF-e, boleto/cobrança, conciliação bancária, produção por etapa, IA, offline.
+## Fora do escopo
+- Contas bancárias separadas, cartão de crédito, conciliação automática, nota fiscal, orçamento de projeto.
+- Recuperar senha (entra com o Supabase).
+
+## Referências
+- Mobbin: GoPay, YNAB, Expensify e Copilot (teclado de lançamento); Starling e Monzo (lista por dia); Quicken e Origin (projeção e resumo); YNAB e Monzo (revisão de importação); Origin (sócio). Cartões em `referencias/`.
+
+## Stack e porte
+Template acervo-base (Vite + React + TS + Tailwind, PWA). Porte: M (login e banco, 9 telas, 2 fluxos).
+
+## Como vamos validar
+- Os dois sócios lançam tudo pelo app por 7 dias sem voltar ao papel.
+- Um lançamento leva menos de 5 segundos do toque no ícone ao "Lançado".
 
 ## Pronto quando
-Com 2 contas em 2 navegadores: A cria a empresa e convida; B entra pelo código; A cadastra obra só com título e B lança um gasto nela (aparece na hora para A); obra com valor, sinal + 3 parcelas, 3 gastos (1 do bolso), sinal recebido; meta de faturamento até 31/12; caixa, previsão, lucro da obra, meta e sócios batem com os testes de domínio.
+- Fluxo principal funcionando no celular, sem rolagem na tela de lançar.
+- Publicado com link, PWA instalável, privacidade e termos preenchidos.
+- Com o Supabase: os dois sócios veem os mesmos lançamentos em celulares diferentes.
