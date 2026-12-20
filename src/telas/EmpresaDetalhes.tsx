@@ -286,7 +286,7 @@ export function Proximos() {
           {em30.itens.map((i) => (
             <li key={i.chave}>
               {i.lancamento ? (
-                <LinhaLancamento l={i.lancamento} socios={socios} hoje={hoje} abrir={setAberto} mostrarData semCategoria />
+                <LinhaLancamento l={i.lancamento} socios={socios} hoje={hoje} abrir={setAberto} mostrarData />
               ) : (
                 <LinhaOcorrencia o={i.ocorrencia!} socios={socios} hoje={hoje} abrir={setPagando} />
               )}
