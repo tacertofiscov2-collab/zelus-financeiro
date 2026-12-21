@@ -39,3 +39,28 @@ it('desfazer restaura a mesma saída e não permite duplicar o dinheiro repetind
   await expect(repo.adicionar([l])).rejects.toThrow()
   expect((await repo.carregar()).lancamentos).toEqual([l])
 })
+
+it.each([29, 30, 31])('salário do dia %i atravessa fevereiro bissexto e para depois do desligamento', async dia => {
+  let hoje = '2028-01-31'
+  const repo = criarRepositorioLocal('folha', () => hoje)
+  await repo.criarConta('Lucas', 'lucas@zelus.test', 'local123')
+  await repo.criarEmpresa('Oficina', 'Lucas')
+  const funcionario = {
+    id: 'f', nome: 'Salário João', valor: 252000, dia, inicio: '2028-01', fim: null,
+    categoria: 'funcionarios', valorVaria: false, lancarSozinho: true,
+    socioId: (await repo.carregar()).meuSocioId!, criadoEm: hoje,
+  }
+  await repo.adicionarContaFixa(funcionario)
+  const janeiro = (await repo.carregar()).lancamentos
+  expect(janeiro).toHaveLength(1)
+  hoje = '2028-02-28'
+  const reajuste = { ...funcionario, valor: 273000 }
+  await repo.atualizarContaFixa(reajuste)
+  expect((await repo.carregar()).lancamentos).toEqual(janeiro)
+  hoje = '2028-02-29'
+  const fevereiro = (await repo.carregar()).lancamentos
+  expect(fevereiro).toEqual([...janeiro, expect.objectContaining({ valor: 273000, data: hoje })])
+  await repo.atualizarContaFixa({ ...reajuste, fim: '2028-02' })
+  hoje = '2028-03-31'
+  expect((await repo.carregar()).lancamentos).toEqual(fevereiro)
+})
