@@ -123,9 +123,20 @@ begin
   execute 'reset role';
   perform set_config('request.jwt.claims', json_build_object('sub', c, 'role', 'authenticated')::text, true);
   execute 'set local role authenticated';
-  r := r || '14 C ve convite de empresa cheia: ' || coalesce((select v.empresa from public.ver_convite(cod) v), 'nada') || E'\n';
-  begin perform public.entrar_na_empresa(cod, 'C', ''); r := r || '15 C entra na empresa cheia: PASSOU' || E'\n';
-  exception when others then r := r || '15 C entra na empresa cheia: barrado (' || sqlerrm || ')' || E'\n'; end;
+  begin
+    perform public.ver_convite(cod);
+    raise exception 'O convite encerrado deveria retornar empresa_completa';
+  exception when raise_exception then
+    if sqlerrm <> 'empresa_completa' then raise; end if;
+    r := r || '14 C tentou abrir convite encerrado: barrado (' || sqlerrm || ')' || E'\n';
+  end;
+  begin
+    perform public.entrar_na_empresa(cod, 'C', '');
+    raise exception 'A terceira pessoa entrou na empresa cheia';
+  exception when raise_exception then
+    if sqlerrm <> 'empresa_completa' then raise; end if;
+    r := r || '15 C tentou entrar na empresa cheia: barrado (' || sqlerrm || ')' || E'\n';
+  end;
   select count(*) into n from public.lancamentos; r := r || '16 C ve lancamentos: ' || n || E'\n';
   select count(*) into n from public.empresas; r := r || '17 C ve empresas: ' || n || E'\n';
   select count(*) into n from public.socios; r := r || '18 C ve socios: ' || n || E'\n';

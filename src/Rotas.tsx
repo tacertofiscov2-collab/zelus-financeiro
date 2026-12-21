@@ -16,6 +16,7 @@ import { Importar } from './telas/Importar'
 import { NaoEncontrado } from './telas/NaoEncontrado'
 import { Privacidade } from './telas/legais/Privacidade'
 import { Botao } from './componentes/Botao'
+import { TEXTO_EMPRESA_CHEIA } from './dados/mensagens'
 import { InstalacaoInicial } from './componentes/FolhaInstalar'
 
 const Branco = () => <div className="h-dvh bg-fundo" aria-busy="true" />
@@ -26,7 +27,7 @@ function Protegida({ children }: { children: ReactNode }) {
   const { conta, carregado, erroCarga, empresa, recarregar, sair } = useLoja()
   const { key, pathname } = useLocation()
   if (!conta) return <Navigate key={key} to="/entrar" state={{ destino: pathname === '/empresa/proximos' ? pathname : '/' }} replace />
-  if (!carregado) return erroCarga ? <SemConexao tentar={recarregar} sair={sair} /> : <Branco />
+  if (!carregado) return erroCarga ? <SemConexao cheia={erroCarga === 'empresa_completa'} tentar={recarregar} sair={sair} /> : <Branco />
   if (!empresa) return <SemConexao tentar={recarregar} sair={sair} />
   return children
 }
@@ -35,19 +36,19 @@ function SoDeslogado({ children }: { children: ReactNode }) {
   const { conta, carregado, erroCarga, recarregar, sair } = useLoja()
   const { key, state } = useLocation()
   if (!conta) return children
-  if (!carregado) return erroCarga ? <SemConexao tentar={recarregar} sair={sair} /> : <Branco />
+  if (!carregado) return erroCarga ? <SemConexao cheia={erroCarga === 'empresa_completa'} tentar={recarregar} sair={sair} /> : <Branco />
   return <Navigate key={key} to={state?.destino === '/empresa/proximos' ? state.destino : '/'} replace />
 }
 
-function SemConexao({ tentar, sair }: { tentar: () => Promise<void>; sair: () => Promise<void> }) {
+function SemConexao({ tentar, sair, cheia = false }: { cheia?: boolean; tentar: () => Promise<void>; sair: () => Promise<void> }) {
   return (
     <div className="mx-auto flex h-dvh max-w-[440px] flex-col justify-center gap-6 bg-fundo px-6">
       <div>
-        <h1 className="font-titulo text-[28px] leading-tight">Sem conexão</h1>
-        <p className="mt-2 text-texto-suave">Não deu para buscar os lançamentos da empresa. Confira a internet e tente de novo.</p>
+        <h1 className="font-titulo text-[28px] leading-tight">{cheia ? TEXTO_EMPRESA_CHEIA : 'Sem conexão'}</h1>
+        {!cheia ? <p className="mt-2 text-texto-suave">Não deu para buscar os lançamentos da empresa. Confira a internet e tente de novo.</p> : null}
       </div>
       <div className="flex flex-col gap-3">
-        <Botao onClick={() => void tentar()}>Tentar de novo</Botao>
+        {!cheia ? <Botao onClick={() => void tentar()}>Tentar de novo</Botao> : null}
         <Botao variante="texto" className="self-center" onClick={() => void sair()}>Sair da conta</Botao>
       </div>
     </div>

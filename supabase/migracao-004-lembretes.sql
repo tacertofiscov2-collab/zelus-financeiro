@@ -2,6 +2,45 @@ begin;
 
 create extension if not exists pg_cron;
 create extension if not exists pg_net;
+-- Preserva o código encerrado para explicar a recusa sem expor os nomes.
+alter table public.empresas add column if not exists convite_encerrado boolean not null default false;
+
+update public.empresas e set convite_encerrado = true
+where (select count(*) from public.socios s where s.empresa_id = e.id) >= 2;
+
+create or replace function public.ver_convite(p_codigo text) returns table (empresa text, socio text)
+language plpgsql stable security definer set search_path = '' as $$
+declare v_empresa public.empresas%rowtype;
+begin
+  select e.* into v_empresa from public.empresas e where e.codigo_convite = upper(trim(p_codigo));
+  if not found then return; end if;
+  if v_empresa.convite_encerrado or
+    (select count(*) from public.socios s where s.empresa_id = v_empresa.id) >= 2 then
+    raise exception 'empresa_completa';
+  end if;
+  return query select v_empresa.nome, s.nome from public.socios s
+    where s.empresa_id = v_empresa.id order by s.ordem, s.criado_em limit 1;
+end $$;
+
+create or replace function public.entrar_na_empresa(p_codigo text, p_nome text, p_funcao text) returns uuid
+language plpgsql security definer set search_path = '' as $$
+declare v_empresa public.empresas%rowtype; v_total int;
+begin
+  if (select auth.uid()) is null then raise exception 'sem_login'; end if;
+  if exists (select 1 from public.socios where usuario_id = (select auth.uid())) then raise exception 'ja_tem_empresa'; end if;
+  -- O bloqueio serializa as tentativas pelo mesmo link até a transação terminar.
+  select e.* into v_empresa from public.empresas e where e.codigo_convite = upper(trim(p_codigo)) for update;
+  if not found then raise exception 'convite_invalido'; end if;
+  select count(*) into v_total from public.socios where empresa_id = v_empresa.id;
+  if v_empresa.convite_encerrado or v_total >= 2 then raise exception 'empresa_completa'; end if;
+  insert into public.socios (empresa_id, usuario_id, nome, funcao, ordem)
+    values (v_empresa.id, (select auth.uid()), trim(p_nome), trim(coalesce(p_funcao, '')), v_total + 1);
+  if v_total = 1 then
+    update public.empresas set convite_encerrado = true where id = v_empresa.id;
+  end if;
+  return v_empresa.id;
+end $$;
+
 
 create table public.push_inscricoes (
   usuario uuid not null references auth.users(id) on delete cascade,

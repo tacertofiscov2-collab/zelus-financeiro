@@ -6,7 +6,7 @@ import { Botao } from '../componentes/Botao'
 import { Campo } from '../componentes/Campo'
 import { useLoja } from '../estado/Loja'
 import { lerConvite } from '../dados/convite'
-import type { Convite } from '../dados/repositorio'
+import { ErroAcesso, type Convite } from '../dados/repositorio'
 import { textoDoErro } from '../dados/mensagens'
 
 const esquema = z.object({
@@ -23,13 +23,16 @@ export function CriarConta() {
   const [valor, setValor] = useState({ email: '', senha: '' })
   const [erros, setErros] = useState<Erros>({})
   const [enviando, setEnviando] = useState(false)
+  const [cheia, setCheia] = useState(false)
   const [convite, setConvite] = useState<Convite | null>(null)
 
   useEffect(() => {
     const codigo = lerConvite()
     if (!codigo) return
     let ativo = true
-    verConvite(codigo).then((c) => { if (ativo) setConvite(c) }).catch(() => {})
+    verConvite(codigo).then((c) => { if (ativo) setConvite(c) }).catch((erro) => {
+      if (ativo && erro instanceof ErroAcesso && erro.motivo === 'empresa_completa') setCheia(true)
+    })
     return () => { ativo = false }
   }, [verConvite])
 
@@ -37,6 +40,7 @@ export function CriarConta() {
 
   const enviar = async (e: FormEvent) => {
     e.preventDefault()
+    if (cheia) return
     const limpo = { email: valor.email.trim().toLowerCase(), senha: valor.senha }
     const r = esquema.safeParse(limpo)
     if (!r.success) {
@@ -68,7 +72,8 @@ export function CriarConta() {
           <Campo rotulo="Senha" type="password" autoComplete="new-password" value={valor.senha} onChange={mudar('senha')} erro={erros.senha} ajuda="Pelo menos 6 caracteres." />
         </div>
         {erros.geral ? <p role="alert" className="mt-4 text-[15px] text-erro">{erros.geral}</p> : null}
-        <Botao type="submit" carregando={enviando} className="mt-6">Criar conta</Botao>
+        {cheia ? <p role="alert" className="mt-4 text-[15px] text-erro">{textoDoErro(new ErroAcesso('empresa_completa'))}</p> : null}
+        <Botao type="submit" disabled={cheia} carregando={enviando} className="mt-6">Criar conta</Botao>
         <Botao variante="texto" className="mt-2 self-center" onClick={() => navegar('/entrar', { replace: true })}>Já tenho conta</Botao>
       </form>
     </Layout>

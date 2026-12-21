@@ -2,6 +2,7 @@
 
 - Branch `feat/testes-pesados`. A base publicada segue em `publicado-20dez`. A branch `feat/lapidacao-21dez` não estava disponível localmente nem no GitHub.
 - Cadastro com e-mail e senha abre o app vazio. O primeiro acesso cria a empresa Zelus Planejados ou usa o convite. O identificador antes do @ vira o nome inicial, editável em Ajustes.
+- A empresa aceita duas pessoas. A migração 004 encerra o convite ao preencher a segunda vaga e bloqueia novas entradas pelo código antigo.
 - Folha de instalação no primeiro acesso e em Ajustes. Lembrete com horário de Brasília e entrega via Web Push.
 - Sem dados de demonstração. Conta, permissões e entrega de notificações no Supabase dependem da configuração abaixo.
 - Evidências em `entrega/prints/v4`. A conferência anterior à troca de cadastro continua em `entrega/simulacao`.
@@ -10,6 +11,7 @@
 
 1. No Supabase, em **Authentication → Sign In / Providers → Email**, desative **Confirm email** e mantenha o cadastro por e-mail habilitado.
 2. Aplique `supabase/migracao-004-lembretes.sql` no SQL Editor do projeto com a migração 003 já aplicada.
+   Se a versão anterior da 004 já estiver aplicada, execute em uma transação somente o trecho entre o comentário “Preserva o código encerrado” e `create table public.push_inscricoes`.
 3. Em um terminal privado, gere um par com `npx web-push@3.6.7 generate-vapid-keys --json` e um token com `openssl rand -hex 32`. Guarde os valores fora do Git.
 4. Em **Edge Functions → Secrets**, salve a chave pública em `VAPID_PUBLIC_KEY`, a privada em `VAPID_PRIVATE_KEY`, um contato real no formato `mailto:email@dominio` em `VAPID_SUBJECT` e o token em `LEMBRETES_CRON_TOKEN`.
 5. Na raiz, execute `supabase functions deploy enviar-lembretes --project-ref mlcpkknhrntmndmvvrgj --no-verify-jwt`. A função autentica o cron pelo token próprio. O Supabase injeta `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`.

@@ -3,24 +3,20 @@ import { useNavigate } from 'react-router-dom'
 import { ChevronRight, UserPlus } from 'lucide-react'
 import { Layout, Pagina, Titulo } from '../componentes/Layout'
 import { CartaoLink, LinhaLista, Lista } from '../componentes/Basicos'
-import { Folha } from '../componentes/Folha'
 import { FolhaMeta } from '../componentes/FolhaMeta'
-import { useAviso } from '../componentes/Avisos'
-import { BotoesConvite } from '../componentes/BotoesConvite'
+import { FolhaConvite } from '../componentes/BotoesConvite'
 import { useLoja } from '../estado/Loja'
 import {
   caixaHoje, custosFixosDoMes, folego, margemDeContribuicao, pontoDeEquilibrio, projetar, resultadoDoMes, situacaoMeta, sugerirMeta,
 } from '../dados/contas'
 import { diaMes, hoje as hojeISO, mesDe, nomeMes } from '../dados/datas'
 import { corDoValor, reais, reaisComSinal, textoMeses } from '../dados/formatar'
-import { linkDoConvite } from '../dados/convite'
 
 // A empresa toda, em resumo: cada cartão mostra um número e abre a tela do assunto (com voltar).
 // Todas as contas ficam em src/dados/contas.ts (com teste); aqui só mudam de lugar.
 export function Empresa() {
   const { lancamentos, socios, empresa, contasFixas, registros } = useLoja()
   const navegar = useNavigate()
-  const aviso = useAviso()
   const hoje = hojeISO()
   const mes = mesDe(hoje)
   const [definindoMeta, setDefinindoMeta] = useState(false)
@@ -105,14 +101,7 @@ export function Empresa() {
         </Lista>
       </Pagina>
       <FolhaMeta aberta={definindoMeta} fechar={() => setDefinindoMeta(false)} sugestao={sugestao} />
-      <Folha aberta={convidando} fechar={() => setConvidando(false)} titulo="Convidar quem lança com você">
-        {empresa ? (
-          <>
-            <p className="pt-1 text-texto-suave">Mande o link. Ele cria a conta dele e entra na {empresa.nome}.</p>
-            <BotoesConvite link={linkDoConvite(empresa.codigoConvite)} codigo={empresa.codigoConvite} empresa={empresa.nome} aviso={aviso} />
-          </>
-        ) : null}
-      </Folha>
+      {empresa && socios.length < 2 ? <FolhaConvite empresa={empresa} aberta={convidando} fechar={() => setConvidando(false)} /> : null}
     </Layout>
   )
 }

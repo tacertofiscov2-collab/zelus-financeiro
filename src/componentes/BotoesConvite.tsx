@@ -1,3 +1,7 @@
+import { useAviso } from './Avisos'
+import { Folha } from './Folha'
+import { linkDoConvite } from '../dados/convite'
+import type { Empresa } from '../dados/tipos'
 import { Botao } from './Botao'
 
 export function BotoesConvite({ link, codigo, empresa, aoMandar, aviso }: { link: string; codigo: string; empresa: string; aoMandar?: () => void; aviso: (t: string) => void }) {
@@ -33,5 +37,15 @@ export function BotoesConvite({ link, codigo, empresa, aoMandar, aviso }: { link
       <Botao onClick={() => void compartilhar()}>Enviar convite</Botao>
       <Botao variante="secundario" onClick={() => void copiar()}>Copiar link</Botao>
     </div>
+  )
+}
+
+export function FolhaConvite({ empresa, aberta, fechar }: { empresa: Empresa; aberta: boolean; fechar: () => void }) {
+  const aviso = useAviso()
+  return (
+    <Folha aberta={aberta} fechar={fechar} titulo="Convidar quem lança com você">
+      <p className="pt-1 text-texto-suave">Mande o link. Ele cria a conta dele e entra na {empresa.nome}.</p>
+      <BotoesConvite link={linkDoConvite(empresa.codigoConvite)} codigo={empresa.codigoConvite} empresa={empresa.nome} aviso={aviso} />
+    </Folha>
   )
 }

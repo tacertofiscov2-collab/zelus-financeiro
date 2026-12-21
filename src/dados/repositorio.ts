@@ -72,6 +72,7 @@ const clienteDaEmpresa = (dados: { clientes?: Cliente[] }, clienteId: string | n
 type ContaLocal = { id: string; nome: string; senha: string }
 type EmpresaLocal = {
   empresa: Empresa
+  conviteEncerrado?: boolean
   socios: (Socio & { usuarioId: string })[]
   lancamentos: Lancamento[]
   contasFixas?: ContaFixa[]
@@ -212,7 +213,8 @@ export function criarRepositorioLocal(prefixo = 'zelus:local', hoje: () => strin
     },
     async verConvite(codigo) {
       const achado = porCodigo(codigo)
-      if (!achado || achado[1].socios.length >= 2) return null
+      if (!achado) return null
+      if (achado[1].conviteEncerrado || achado[1].socios.length >= 2) throw new ErroAcesso('empresa_completa')
       return { empresa: achado[1].empresa.nome, socio: achado[1].socios[0]?.nome ?? '' }
     },
     async entrarNaEmpresa(codigo, nome) {
@@ -221,8 +223,8 @@ export function criarRepositorioLocal(prefixo = 'zelus:local', hoje: () => strin
       const achado = porCodigo(codigo)
       if (!achado) throw new ErroAcesso('convite_invalido')
       const [id, dados] = achado
-      if (dados.socios.length >= 2) throw new ErroAcesso('empresa_completa')
-      salvarEmpresaLocal(id, { ...dados, socios: [...dados.socios, { id: novoId(), nome, usuarioId: conta.id }] })
+      if (dados.conviteEncerrado || dados.socios.length >= 2) throw new ErroAcesso('empresa_completa')
+      salvarEmpresaLocal(id, { ...dados, conviteEncerrado: dados.socios.length === 1, socios: [...dados.socios, { id: novoId(), nome, usuarioId: conta.id }] })
     },
     async salvarEmpresa(mudancas) {
       const { id, dados } = exigirEmpresa()

@@ -14,9 +14,10 @@ import { dataCurta, hoje, somarDias } from '../dados/datas'
 import { reais } from '../dados/formatar'
 import { baixar, gerarPlanilha } from '../dados/planilha'
 import { FolhaInstalar } from '../componentes/FolhaInstalar'
+import { FolhaConvite } from '../componentes/BotoesConvite'
 import { FolhaLembrete } from '../componentes/FolhaLembrete'
 
-type Folhas = 'empresa' | 'perfil' | 'saldo' | 'instalar' | 'lembrete' | 'sair' | null
+type Folhas = 'convite' | 'empresa' | 'perfil' | 'saldo' | 'instalar' | 'lembrete' | 'sair' | null
 
 export function Ajustes() {
   const loja = useLoja()
@@ -47,6 +48,7 @@ export function Ajustes() {
         <Grupo titulo="Empresa">
           <Lista>
             <Linha rotulo="Nome" valor={empresa?.nome} abrir={() => setFolha('empresa')} />
+            {empresa && socios.length < 2 ? <Linha rotulo="Convidar quem lança com você" abrir={() => setFolha('convite')} /> : null}
           </Lista>
         </Grupo>
 
@@ -82,6 +84,7 @@ export function Ajustes() {
         </Lista>
       </Pagina>
 
+      {empresa && socios.length < 2 ? <FolhaConvite empresa={empresa} aberta={folha === 'convite'} fechar={fechar} /> : null}
       <FolhaEmpresa aberta={folha === 'empresa'} fechar={fechar} />
       <FolhaPerfil aberta={folha === 'perfil'} fechar={fechar} />
       <FolhaSaldo aberta={folha === 'saldo'} fechar={fechar} />

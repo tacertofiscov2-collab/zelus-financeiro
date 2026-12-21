@@ -64,9 +64,14 @@ describe('contas separadas na mesma empresa', () => {
     const { repo, paulo } = await empresaComDois()
     await repo.sair()
     await repo.criarConta('Outro', 'outro@x.com', 'segredo3')
-    expect(await repo.verConvite(paulo.empresa!.codigoConvite)).toBeNull()
+    expect(await motivo(repo.verConvite(paulo.empresa!.codigoConvite))).toBe('empresa_completa')
+    expect(await repo.verConvite('ERRADO12')).toBeNull()
     expect(await motivo(repo.entrarNaEmpresa(paulo.empresa!.codigoConvite, 'Outro'))).toBe('empresa_completa')
     expect(await motivo(repo.entrarNaEmpresa('ERRADO12', 'Outro'))).toBe('convite_invalido')
+    expect((await repo.carregar()).empresa).toBeNull()
+    await repo.sair()
+    await repo.entrar('paulo@x.com', 'segredo1')
+    expect((await repo.carregar()).socios.map((s) => s.nome)).toEqual(['Paulo', 'Lucas'])
   })
 
   it('senha errada e e-mail repetido avisam', async () => {

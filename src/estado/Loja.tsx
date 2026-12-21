@@ -16,7 +16,7 @@ type Estado = {
   pronto: boolean // já sabe se tem alguém logado
   conta: Conta | null
   carregado: boolean // dados da empresa já vieram (da cópia no aparelho ou do banco)
-  erroCarga: boolean // não deu para buscar e não há cópia
+  erroCarga: boolean | 'empresa_completa' // não deu para buscar e não há cópia
   empresa: Empresa | null
   socios: Socio[]
   lancamentos: Lancamento[]
@@ -114,9 +114,10 @@ export function LojaProvider({ children }: { children: ReactNode }) {
         setEstado((e) => ({ ...e, ...dados, carregado: true, erroCarga: false }))
         return
       }
-    } catch {
+    } catch (erro) {
       if (g !== geracao.current) return
-      setEstado((e) => (e.carregado ? e : { ...e, erroCarga: true }))
+      const cheia = erro instanceof ErroAcesso && erro.motivo === 'empresa_completa'
+      setEstado((e) => (e.carregado ? e : { ...e, erroCarga: cheia ? 'empresa_completa' : true }))
     }
   }, [])
 

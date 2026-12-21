@@ -69,11 +69,11 @@ with sync_playwright() as pw:
         if largura == 390:
             page.screenshot(path=pasta / 'ajustes-lembrete.png', animations='disabled')
         page.get_by_label('Fechar', exact=True).click()
-        page.get_by_role('link', name='Empresa').click()
+        expect(page.get_by_role('dialog')).to_have_count(0)
         botao(page, 'Convidar quem lança com você').click()
         codigo = page.locator('[data-codigo]').inner_text().strip()
         page.get_by_label('Fechar', exact=True).click()
-        page.get_by_role('link', name='Ajustes').click()
+        expect(page.get_by_role('dialog')).to_have_count(0)
         botao(page, 'Sair da conta').click()
         botao(page.get_by_role('dialog'), 'Sair').click()
         page.wait_for_url('**/entrar')
@@ -84,6 +84,17 @@ with sync_playwright() as pw:
         dados = page.evaluate("Object.values(JSON.parse(localStorage['zelus:local:empresas']))")
         assert len(dados) == 1 and len(dados[0]['socios']) == 2
         assert dados[0]['lancamentos'] == [] and dados[0]['empresa']['meta'] is None
+        page.get_by_role('link', name='Ajustes').click()
+        expect(page.get_by_role('heading', name='Ajustes')).to_be_visible()
+        expect(botao(page, 'Convidar quem lança com você')).to_have_count(0)
+        botao(page, 'Sair da conta').click()
+        botao(page.get_by_role('dialog'), 'Sair').click()
+        page.wait_for_url('**/entrar')
+        page.goto(base + '/convite/' + codigo)
+        expect(page.get_by_role('heading', name='Esta empresa já tem os 2 sócios.')).to_be_visible()
+        expect(botao(page, 'Criar minha conta')).to_have_count(0)
+        if largura == 390:
+            page.screenshot(path=pasta / 'convite-empresa-cheia-390x844.png')
         assert not falhas, falhas
         print(f'{largura}x{altura}: cadastro direto, convite, perfil, instalação e lembrete conferidos')
         ctx.close()
