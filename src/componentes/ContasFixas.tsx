@@ -206,7 +206,7 @@ function ConteudoConta({ conta, fechar, funcionario }: { conta: ContaFixa | null
 
   const jaVenceu = !conta && inicio === atual && diaNoMes(atual, dia) <= h
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="detalhes-fixa flex min-h-0 flex-1 flex-col" data-aviso={jaVenceu && !funcionario ? true : undefined}>
       {topo(funcionario ? (conta ? 'Editar funcionário' : 'Novo funcionário') : conta ? 'Editar conta fixa' : 'Nova conta fixa', conta ? undefined : () => setPasso('valor'))}
       <div className="sem-barra flex min-h-0 flex-1 flex-col gap-item overflow-y-auto px-lado pb-item">
         <button onClick={() => setPasso('valor')} className="flex min-h-14 items-center justify-between gap-3 rounded-md border border-borda bg-superficie px-4 text-left active:bg-destaque-suave">

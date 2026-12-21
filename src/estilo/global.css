@@ -97,3 +97,26 @@ textarea:focus-visible {
 input[type="date"]::-webkit-calendar-picker-indicator {
   opacity: 0.5;
 }
+
+/* Nos detalhes da conta, a mensagem do primeiro vencimento também precisa caber. */
+.detalhes-fixa {
+  container: fixa / size;
+}
+
+@container fixa (height < 720px) {
+  .detalhes-fixa > .overflow-y-auto {
+    gap: 8px;
+  }
+}
+
+@container fixa (height < 660px) {
+  .detalhes-fixa[data-aviso] > :first-child {
+    height: 44px;
+  }
+  .detalhes-fixa[data-aviso] > .overflow-y-auto {
+    padding-bottom: 4px;
+  }
+  .detalhes-fixa[data-aviso] > .overflow-y-auto > button {
+    min-height: 44px;
+  }
+}
