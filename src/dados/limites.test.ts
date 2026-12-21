@@ -64,3 +64,22 @@ it.each([29, 30, 31])('salário do dia %i atravessa fevereiro bissexto e para de
   hoje = '2028-03-31'
   expect((await repo.carregar()).lancamentos).toEqual(fevereiro)
 })
+
+it('não vincula venda ao cliente cadastrado em outra empresa do mesmo aparelho', async () => {
+  const repo = await abrir()
+  const socioId = (await repo.carregar()).meuSocioId!
+  const criadoEm = '2028-01-31T10:00:00Z'
+  await repo.adicionarCliente({ id: 'ana', nome: 'Ana', socioId, criadoEm, concluidoEm: null })
+  await repo.sair()
+  await repo.criarConta('Lucas', 'lucas@zelus.test', 'local123')
+  await repo.criarEmpresa('Outra oficina', 'Lucas')
+  const venda = {
+    id: 'venda', tipo: 'entrada', valor: 10000, data: '2028-01-31', previsto: false, origem: 'manual',
+    descricao: 'Sinal', categoria: null, criadoEm, socioId: (await repo.carregar()).meuSocioId!,
+  } as const
+  const indevida = { ...venda, clienteId: 'ana' }
+  await expect(repo.adicionar([indevida])).rejects.toMatchObject({ motivo: 'sem_permissao' })
+  await repo.adicionar([venda])
+  await expect(repo.atualizar(indevida)).rejects.toMatchObject({ motivo: 'sem_permissao' })
+  expect((await repo.carregar()).lancamentos).toEqual([{ ...venda, clienteId: null }])
+})
