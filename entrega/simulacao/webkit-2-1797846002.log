@@ -1,0 +1,22 @@
+Namespace(semente=2, motor='webkit', minutos=10.0, altura=677, data=datetime.date(2028, 2, 28))
+1 34.8 2028-02-28 Lucas fixa
+2 51.7 2028-02-28 Lucas recarregar
+3 63.4 2028-02-28 Lucas concluir
+4 80.7 2028-02-28 Lucas pular
+5 103.8 2028-02-28 Lucas cliente
+6 122.1 2028-02-28 Lucas tirar
+7 128.8 2028-02-28 Lucas hoje
+8 142.8 2028-02-28 Lucas editar
+9 174.3 2028-02-28 Lucas alterar
+10 194.9 2028-02-28 Lucas renomear
+Traceback (most recent call last):
+  File "/workspace/zelus-financeiro/ferramentas/simular_uso.py", line 76, in <module>
+    uso.agir(acao, i)
+  File "/workspace/zelus-financeiro/ferramentas/acoes_uso.py", line 118, in agir
+    ir('/empresa/clientes')
+  File "/workspace/zelus-financeiro/ferramentas/acoes_uso.py", line 21, in ir
+    self.verificar()
+  File "/workspace/zelus-financeiro/ferramentas/simular_uso.py", line 63, in verificar
+    assert not erros and not falhas, (erros, falhas, p.url)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ([], ['corte Ana 3\n-392% de margem\n−R$\xa0748,00', 'corte Ana 5\n100% de margem\n+R$\xa0924,00'], 'http://localhost:4173/empresa/clientes')

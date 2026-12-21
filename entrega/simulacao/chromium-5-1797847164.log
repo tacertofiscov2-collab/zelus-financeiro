@@ -1,0 +1,90 @@
+Namespace(semente=5, motor='chromium', minutos=10.0, altura=800, data=datetime.date(2028, 1, 31))
+1 17.2 2028-01-31 Lucas salario
+2 24.3 2028-01-31 Lucas extrato
+3 26.7 2028-01-31 Lucas hoje
+4 29.9 2028-01-31 Lucas pular
+5 38.5 2028-01-31 Lucas desfazer
+6 46.5 2028-01-31 Lucas alterar
+7 52.1 2028-01-31 Lucas cliente
+8 61.2 2028-01-31 Lucas tirar
+9 64.6 2028-01-31 Lucas mes
+10 69.2 2028-01-31 Lucas hoje
+saldos (510000, 10000, 0, 112500, 184200, 112300, 1)
+11 79.6 2028-02-01 Lucas futuro
+12 83.6 2028-02-01 Lucas fixa
+13 87.8 2028-02-01 Lucas trocar
+14 91.4 2028-02-01 Paulo renomear
+15 95.7 2028-02-01 Paulo meta
+16 99.8 2028-02-01 Paulo ontem
+17 105.6 2028-02-01 Paulo meta
+18 108.8 2028-02-01 Paulo editar
+19 117.1 2028-02-01 Paulo desligar
+20 122.8 2028-02-01 Paulo cliente
+saldos (575100, -25600, 99300, 173700, 17900, 186300, 2)
+21 136.1 2028-02-02 Paulo concluir
+22 141.9 2028-02-02 Paulo voltar
+23 144.1 2028-02-02 Paulo pagar
+24 154.9 2028-02-02 Paulo excluir
+25 163.3 2028-02-02 Paulo recarregar
+26 172.7 2028-02-02 Paulo meta
+27 178.4 2028-02-02 Paulo editar
+28 188.0 2028-02-02 Paulo excluir
+29 199.2 2028-02-02 Paulo voltar
+30 202.8 2028-02-02 Paulo alterar
+saldos (543400, -57300, 99300, 205900, 18000, 218300, 2)
+31 220.8 2028-02-03 Paulo fixa
+32 225.6 2028-02-03 Paulo desligar
+33 233.4 2028-02-03 Paulo mes
+34 235.8 2028-02-03 Paulo futuro
+35 241.0 2028-02-03 Paulo trocar
+36 246.0 2028-02-03 Lucas pular
+37 263.7 2028-02-03 Lucas hoje
+38 270.9 2028-02-03 Lucas cliente
+39 278.8 2028-02-03 Lucas hoje
+40 286.9 2028-02-03 Lucas meta
+saldos (505500, -95200, 99300, 432000, 115800, 369200, 3)
+41 300.9 2028-02-04 Lucas concluir
+42 305.0 2028-02-04 Lucas recarregar
+43 309.5 2028-02-04 Lucas ontem
+44 316.5 2028-02-04 Lucas cliente
+45 325.0 2028-02-04 Lucas renomear
+46 330.7 2028-02-04 Lucas tirar
+47 336.9 2028-02-04 Lucas pagar
+48 350.7 2028-02-04 Lucas desfazer
+49 360.8 2028-02-04 Lucas salario
+50 365.9 2028-02-04 Lucas extrato
+saldos (599600, -1100, 99300, 465700, 0, 402900, 4)
+51 382.2 2028-02-05 Lucas desfazer
+52 396.7 2028-02-05 Lucas fixa
+53 402.7 2028-02-05 Lucas voltar
+54 405.5 2028-02-05 Lucas hoje
+55 411.3 2028-02-05 Lucas concluir
+56 416.0 2028-02-05 Lucas tirar
+57 420.5 2028-02-05 Lucas alterar
+58 428.4 2028-02-05 Lucas ontem
+59 435.6 2028-02-05 Lucas mes
+60 440.7 2028-02-05 Lucas meta
+saldos (517500, -83200, 99300, 480100, 11900, 410100, 4)
+61 461.4 2028-02-06 Lucas renomear
+62 466.0 2028-02-06 Lucas cliente
+63 472.4 2028-02-06 Lucas hoje
+64 477.9 2028-02-06 Lucas futuro
+65 485.7 2028-02-06 Lucas extrato
+66 490.3 2028-02-06 Lucas desligar
+67 495.2 2028-02-06 Lucas excluir
+68 504.6 2028-02-06 Lucas pagar
+69 513.7 2028-02-06 Lucas editar
+70 522.8 2028-02-06 Lucas cliente
+saldos (399900, -200800, 118700, 552200, 150800, 563200, 6)
+71 535.6 2028-02-07 Lucas pular
+72 544.0 2028-02-07 Lucas trocar
+73 547.8 2028-02-07 Paulo recarregar
+74 553.7 2028-02-07 Paulo salario
+75 559.9 2028-02-07 Paulo meta
+76 564.0 2028-02-07 Paulo pular
+77 572.8 2028-02-07 Paulo meta
+78 576.0 2028-02-07 Paulo recarregar
+79 579.6 2028-02-07 Paulo futuro
+80 585.2 2028-02-07 Paulo fixa
+saldos (320100, -280600, 172700, 792800, 150800, 785800, 6)
+OK 80 601.4965806609998
