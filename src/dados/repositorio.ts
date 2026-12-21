@@ -1,6 +1,6 @@
 import type { Cliente, Conta, ContaFixa, Empresa, Lancamento, Meta, RegistroFixa, Socio } from './tipos'
 import { ocorrenciasParaGerar } from './contas'
-import { diaNoMes, hoje as hojeDoAparelho, mesDe } from './datas'
+import { deISO, paraISO, diaNoMes, hoje as hojeDoAparelho, mesDe } from './datas'
 
 // Camada de dados. No app publicado é o Supabase (src/dados/supabase.ts); a versão local
 // guarda no aparelho e serve para a empresa de exemplo e para testar sem internet.
@@ -235,7 +235,11 @@ export function criarRepositorioLocal(prefixo = 'zelus:local', hoje: () => strin
     async salvarMeta(meta) {
       const { id, dados } = exigirEmpresa()
       // Mesmas regras do banco: valor positivo, prazo no último dia de um mês e não antes do início.
-      if (meta && (meta.valor <= 0 || meta.fim < meta.inicio || meta.fim !== diaNoMes(mesDe(meta.fim), 31))) throw new ErroAcesso('falhou')
+      if (meta && (
+        !Number.isSafeInteger(meta.valor) || meta.valor <= 0 || meta.valor > 99999999999 ||
+        paraISO(deISO(meta.inicio)) !== meta.inicio || paraISO(deISO(meta.fim)) !== meta.fim ||
+        meta.fim < meta.inicio || meta.fim !== diaNoMes(mesDe(meta.fim), 31)
+      )) throw new ErroAcesso('falhou')
       salvarEmpresaLocal(id, { ...dados, empresa: { ...dados.empresa, meta } })
     },
     async adicionarCliente(cliente) {
@@ -282,6 +286,11 @@ export function criarRepositorioLocal(prefixo = 'zelus:local', hoje: () => strin
     async adicionar(novos) {
       const { id, dados, socio } = exigirEmpresa()
       if (novos.some((l) => l.socioId !== socio.id)) throw new ErroAcesso('sem_permissao')
+      const ids = new Set(dados.lancamentos.map(l => l.id))
+      for (const l of novos) {
+        if (ids.has(l.id)) throw new ErroAcesso('falhou')
+        ids.add(l.id)
+      }
       // Lançamento de conta fixa só volta (desfazer) se o registro do mês aponta para ele.
       const registros = dados.registros ?? []
       if (novos.some((l) => l.fixaId && !registros.some((r) => r.fixaId === l.fixaId && r.mes === l.fixaMes && r.lancamentoId === l.id))) throw new ErroAcesso('sem_permissao')

@@ -1,0 +1,41 @@
+import { beforeEach, expect, it, vi } from 'vitest'
+import { criarRepositorioLocal } from './repositorio'
+
+beforeEach(() => {
+  const memoria = new Map<string, string>()
+  vi.stubGlobal('localStorage', {
+    getItem: (k: string) => memoria.get(k) ?? null,
+    setItem: (k: string, v: string) => memoria.set(k, v),
+    removeItem: (k: string) => memoria.delete(k),
+  })
+})
+
+async function abrir() {
+  const repo = criarRepositorioLocal()
+  await repo.criarConta('Paulo', 'paulo@zelus.test', 'local123')
+  await repo.criarEmpresa('Oficina', 'Paulo')
+  return repo
+}
+
+it.each([{ valor: 100000000000 }, { valor: NaN }, { valor: 0.5 }, { inicio: '2028-02-30' },
+  { fim: '2028-13-31' }])('recusa meta inválida sem perder a anterior %j', async mudanca => {
+  const repo = await abrir()
+  const meta = { valor: 99999999999, inicio: '2028-02-29', fim: '2028-03-31' }
+  await repo.salvarMeta(meta)
+  await expect(repo.salvarMeta({ ...meta, ...mudanca })).rejects.toMatchObject({ motivo: 'falhou' })
+  expect((await repo.carregar()).empresa?.meta).toEqual(meta)
+})
+
+it('desfazer restaura a mesma saída e não permite duplicar o dinheiro repetindo a operação', async () => {
+  const repo = await abrir()
+  const socioId = (await repo.carregar()).meuSocioId!
+  const l = { id: 'a', clienteId: null, socioId, tipo: 'saida', valor: 321, categoria: null, descricao: 'Peça',
+    data: '2028-02-29', criadoEm: '2028-02-29T12:34:00Z', previsto: false, origem: 'manual' } as const
+  await repo.adicionar([l])
+  await repo.remover(l.id)
+  expect((await repo.carregar()).lancamentos).toEqual([])
+  await repo.adicionar([l])
+  expect((await repo.carregar()).lancamentos).toEqual([l])
+  await expect(repo.adicionar([l])).rejects.toThrow()
+  expect((await repo.carregar()).lancamentos).toEqual([l])
+})
