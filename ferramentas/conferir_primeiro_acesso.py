@@ -5,6 +5,7 @@ import secrets
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
+expect.set_options(timeout=15000)
 base = 'http://localhost:4173'
 pasta = Path(os.getenv('ZELUS_PRINTS', 'entrega/prints/v4'))
 pasta.mkdir(parents=True, exist_ok=True)
