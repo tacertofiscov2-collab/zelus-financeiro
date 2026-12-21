@@ -103,7 +103,7 @@ function Conteudo({ l, fechar }: { l: Lancamento; fechar: () => void }) {
       aoConfirmar={salvar}
       topo={
         <div className="shrink-0 pt-[env(safe-area-inset-top)]">
-          <div className="flex h-14 items-center justify-between px-3 [@media(max-height:600px)]:h-12">
+          <div className="flex h-14 items-center justify-between px-3 baixa:h-11">
             <button onClick={fechar} aria-label="Fechar" className="flex size-11 items-center justify-center rounded-full active:bg-destaque-suave">
               <X size={22} strokeWidth={1.75} />
             </button>
@@ -112,7 +112,7 @@ function Conteudo({ l, fechar }: { l: Lancamento; fechar: () => void }) {
               Excluir
             </button>
           </div>
-          <p className="px-5 pb-3 text-center text-sm text-texto-suave [@media(max-height:600px)]:pb-1.5">
+          <p className="px-5 pb-3 text-center text-sm text-texto-suave baixa:pb-1.5">
             {l.origem === 'fixa' ? 'Conta fixa, lançada sozinha' : `${l.origem === 'extrato' ? 'Importado' : 'Lançado'} por você`}{l.fixaId && l.origem !== 'fixa' ? ' · conta fixa' : ''} · {quando}
             {l.editadoEm ? ' · editado' : ''}
           </p>
@@ -120,7 +120,7 @@ function Conteudo({ l, fechar }: { l: Lancamento; fechar: () => void }) {
       }
       meio={
         aindaVai ? (
-          <div className="mx-5 mt-3 flex min-h-12 items-center justify-between gap-3 rounded-md bg-destaque-suave pr-2 pl-4 [@media(max-height:600px)]:mt-2 [@media(max-height:600px)]:min-h-11">
+          <div className="mx-5 mt-3 flex min-h-12 items-center justify-between gap-3 rounded-md bg-destaque-suave pr-2 pl-4 baixa:mt-1 baixa:min-h-11">
             <p className={`text-[15px] ${atrasado ? 'font-semibold text-atrasado' : 'text-texto'}`}>
               {atrasado ? 'Atrasado · ' : ''}{l.tipo === 'entrada' ? 'A receber' : 'A pagar'} em {dataCurta(l.data)}
             </p>

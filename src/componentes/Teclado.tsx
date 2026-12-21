@@ -14,10 +14,10 @@ export function Teclado({ aoTeclar }: Props) {
   const limpou = useRef(false)
 
   const vibrar = () => { if ('vibrate' in navigator) navigator.vibrate?.(6) }
-  const tecla = 'flex min-h-9 items-center justify-center rounded-md bg-destaque-suave text-texto transition-colors duration-100 select-none active:bg-bege'
+  const tecla = 'flex min-h-11 items-center justify-center rounded-md bg-destaque-suave text-texto transition-colors duration-100 select-none active:bg-bege'
 
   return (
-    <div className="grid h-full grid-cols-[1fr_1fr_1fr_0.82fr] grid-rows-4 gap-2" role="group" aria-label="Teclado">
+    <div className="grid h-full grid-cols-[1fr_1fr_1fr_0.82fr] grid-rows-4 gap-2 baixa:gap-y-1" role="group" aria-label="Teclado">
       {NUMEROS.map((t) => (
         <button
           key={t}

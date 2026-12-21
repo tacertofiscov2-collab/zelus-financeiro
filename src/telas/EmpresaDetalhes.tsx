@@ -10,7 +10,7 @@ import { EditarLancamento } from '../componentes/EditarLancamento'
 import { CartaoContasFixas, FolhaPagarFixa } from '../componentes/ContasFixas'
 import { FolhaMeta } from '../componentes/FolhaMeta'
 import { BarrasMeses } from '../componentes/BarrasMeses'
-import { FolhaSaldo } from './Ajustes'
+import { FolhaSaldo } from '../componentes/FolhaSaldo'
 import { BarraMeta } from './Empresa'
 import { useLoja } from '../estado/Loja'
 import {
@@ -286,7 +286,7 @@ export function Proximos() {
           {em30.itens.map((i) => (
             <li key={i.chave}>
               {i.lancamento ? (
-                <LinhaLancamento l={i.lancamento} socios={socios} hoje={hoje} abrir={setAberto} mostrarData semCategoria />
+                <LinhaLancamento l={i.lancamento} socios={socios} hoje={hoje} abrir={setAberto} mostrarData />
               ) : (
                 <LinhaOcorrencia o={i.ocorrencia!} socios={socios} hoje={hoje} abrir={setPagando} />
               )}

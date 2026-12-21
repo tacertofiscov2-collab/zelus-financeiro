@@ -110,3 +110,14 @@ A simulação e a conferência usam o build local na porta 4173. O teste bloquei
 
 ## 031 — Cadastro direto e lembrete
 Cadastro usa o nome editável derivado do e-mail e recupera o convite já guardado pelo link. Um novo cadastro fora de convite começa com a empresa Zelus Planejados, saldo inicial ausente e listas vazias. Lembretes usam horário de São Paulo. A reserva no banco impede envio duplicado para a mesma pessoa no mesmo dia. A entrega usa o aparelho ligado mais recente, e sair da conta revoga a inscrição daquele navegador.
+## 030 — Saldo inicial junto do caixa (21/12)
+O saldo inicial fica em Empresa → Caixa hoje → Caixa → Saldo inicial e no primeiro acesso, no Começar. Saem o grupo Caixa e o parâmetro `?saldo` de Ajustes. A pessoa confere e corrige o saldo no mesmo lugar em que vê o resultado. Referências em `referencias/lapidacao-21dez.md`.
+
+## 031 — Situação na segunda linha (atualiza 016 e 023)
+O valor fica sozinho à direita, alinhado ao título. Atrasado ou Atrasada abre o detalhe em cor de atraso. A pagar ou A receber só aparece no grupo Hoje para um lançamento previsto. Em seguida vêm data quando falta cabeçalho do dia, categoria, cliente, Fixa e pessoa na Empresa. O detalhe cabe em uma linha com reticências. O título pode ocupar duas. O intervalo visível entre linhas e entre grupos é de 20px.
+
+## 032 — Altura visível e teclas de 44px (atualiza 020 e 021)
+O app usa a altura e o deslocamento de visualViewport, com innerHeight na falta dele. O mínimo do teclado inclui os três vãos entre as quatro fileiras de 44px. O número e os espaços encolhem e o conteúdo rola se ainda faltar espaço. Os botões seguem no fluxo. A conferência mede as teclas e os botões em Chromium e WebKit, inclusive com um visor menor que a janela.
+
+## 033 — Privacidade e contato para exclusão
+Os dados da empresa ficam no Supabase com cópia no aparelho. Enquanto APP.contato estiver vazio, a tela orienta procurar os responsáveis por APP.responsavel. Ao preencher o contato, o endereço aparece como link de e-mail.

@@ -113,7 +113,7 @@ export function ListaDoMes({ escopo, socioInicial = null, vazio, rodape }: Props
             />
           )
         ) : (
-          <div className="flex flex-col gap-5 pt-5">
+          <div className="flex flex-col gap-2.5 pt-5">
             {grupos.map((g) => {
               const total = g.itens.reduce((s, l) => s + comSinal(l), 0)
               return (

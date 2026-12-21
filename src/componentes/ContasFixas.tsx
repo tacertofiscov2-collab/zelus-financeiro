@@ -153,7 +153,7 @@ function ConteudoConta({ conta, fechar, funcionario }: { conta: ContaFixa | null
     return (
       <div className="flex min-h-0 flex-1 flex-col">
         {topo(conta ? (funcionario ? 'Salário' : 'Valor') : funcionario ? 'Novo funcionário' : 'Nova conta fixa', conta ? () => setPasso('detalhes') : undefined)}
-        <div className="flex min-h-0 flex-1 flex-col px-lado pb-[max(env(safe-area-inset-bottom),12px)]">
+        <div className="flex min-h-0 flex-auto flex-col px-lado pb-[max(env(safe-area-inset-bottom),12px)]">
           <p className="text-center text-texto-suave">{conta ? 'Vale dali para a frente. Os meses já lançados não mudam.' : funcionario ? 'Quanto é o salário por mês?' : 'Quanto é por mês? Se o valor muda, coloque o de costume.'}</p>
           <EntradaValor inicial={valor || undefined} aoMudar={setValor} cor="saida" substituir />
           <div className="pt-3">
@@ -206,7 +206,7 @@ function ConteudoConta({ conta, fechar, funcionario }: { conta: ContaFixa | null
 
   const jaVenceu = !conta && inicio === atual && diaNoMes(atual, dia) <= h
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="detalhes-fixa flex min-h-0 flex-1 flex-col" data-aviso={jaVenceu && !funcionario ? true : undefined}>
       {topo(funcionario ? (conta ? 'Editar funcionário' : 'Novo funcionário') : conta ? 'Editar conta fixa' : 'Nova conta fixa', conta ? undefined : () => setPasso('valor'))}
       <div className="sem-barra flex min-h-0 flex-1 flex-col gap-item overflow-y-auto px-lado pb-item">
         <button onClick={() => setPasso('valor')} className="flex min-h-14 items-center justify-between gap-3 rounded-md border border-borda bg-superficie px-4 text-left active:bg-destaque-suave">

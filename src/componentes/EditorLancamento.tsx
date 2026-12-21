@@ -108,7 +108,8 @@ export function EditorLancamento({ inicial, rotuloBotao, aoConfirmar, topo, meio
     : data === h ? 'Hoje' : data === somarDias(h, -1) ? 'Ontem' : dataCurta(data)
 
   const numero = exibirNumero(expr)
-  const tamanho = numero.length <= 6 ? 'text-[min(76px,10dvh)] [@media(max-height:600px)]:text-[min(48px,8.4dvh)]' : numero.length <= 9 ? 'text-[min(60px,8dvh)]' : 'text-[min(46px,6.2dvh)]'
+  const tamanho = numero.length <= 6 ? 'text-[min(76px,80cqh,21cqw)]'
+    : numero.length <= 9 ? 'text-[min(60px,75cqh,15cqw)]' : 'text-[min(46px,75cqh,10cqw)]'
   // Saída em vermelho e entrada em verde assim que tem valor; vazio fica neutro.
   const corValor = expr === '' ? 'text-texto' : tipo === 'entrada' ? 'text-entrada' : 'text-saida'
 
@@ -125,7 +126,7 @@ export function EditorLancamento({ inicial, rotuloBotao, aoConfirmar, topo, meio
         />
       </div>
 
-      <div className="flex min-h-[72px] flex-1 flex-col items-center justify-center px-5 [@media(max-height:600px)]:min-h-[46px]">
+      <div className="flex min-h-11 flex-1 items-center justify-center px-5 [container-type:size]">
         <p aria-live="polite" aria-label={`Valor: R$ ${numero}`} className={`flex items-start gap-1.5 leading-none ${corValor}`}>
           <span className="mt-[0.3em] font-sans text-[22px] font-medium text-texto-suave">R$</span>
           <span className={`font-titulo tracking-[-0.01em] ${tamanho} ${expr === '' ? 'opacity-35' : ''}`}>{numero}</span>
@@ -154,7 +155,7 @@ export function EditorLancamento({ inicial, rotuloBotao, aoConfirmar, topo, meio
       </div>
 
       {/* O cliente vem antes das categorias, separado por um fio (sem cliente = da marcenaria). */}
-      <div className="sem-barra mt-2.5 flex shrink-0 items-center gap-2 overflow-x-auto px-5 py-px [@media(max-height:600px)]:mt-2">
+      <div className="sem-barra mt-2.5 flex shrink-0 items-center gap-2 overflow-x-auto px-5 py-px baixa:mt-1">
         <ChipCliente cliente={cliente} abrir={() => setEscolhendoCliente(true)} />
         <span aria-hidden className="h-6 w-px shrink-0 bg-borda" />
         <div className="flex shrink-0 gap-2" role="group" aria-label="Categoria">
@@ -168,10 +169,10 @@ export function EditorLancamento({ inicial, rotuloBotao, aoConfirmar, topo, meio
 
       {meio ? <div className="shrink-0">{meio}</div> : null}
 
-      <div className="min-h-[196px] max-h-[340px] flex-[2.6] basis-0 px-5 pt-3 [@media(max-height:600px)]:min-h-[156px] [@media(max-height:600px)]:pt-2">
+      <div className="mt-3 min-h-[var(--min-teclado)] max-h-[340px] flex-[2.6] px-5 baixa:mt-1">
         <Teclado aoTeclar={aoTeclar} />
       </div>
-      <div className="shrink-0 px-5 pt-3 pb-3 [@media(max-height:600px)]:py-2">
+      <div className="shrink-0 px-5 pt-3 pb-3 baixa:py-1">
         <Botao onClick={confirmar} disabled={!valido} carregando={enviando}>{rotuloBotao(valores)}</Botao>
       </div>
 
