@@ -2,11 +2,14 @@
 export const APP = {
   nome: 'Zelus Financeiro',
   nomeCurto: 'Zelus',
-  promessa: 'Dinheiro da Zelus Planejados em ordem: obras, gastos, recebimentos e metas.',
-  empresaPadrao: 'Zelus Planejados',
+  empresa: 'Zelus Planejados',
+  promessa: 'Entradas e saídas da Zelus Planejados, lançadas em segundos.',
   responsavel: 'Zelus Planejados',
-  documento: '',
-  cidade: 'Divinópolis/MG',
-  contato: 'acervosia@gmail.com',
-  atualizadoEm: '18/12/2026',
+  documento: '', // CNPJ, se houver
+  cidade: 'Brasil',
+  contato: '', // e-mail de contato da empresa
+  atualizadoEm: '21/12/2026', // data da política de privacidade
+  // "Esqueci a senha" manda e-mail. O e-mail padrão do Supabase só entrega para a equipe do projeto;
+  // ligar quando houver um serviço de e-mail próprio (SMTP) configurado no Supabase.
+  recuperarSenhaPorEmail: false,
 } as const

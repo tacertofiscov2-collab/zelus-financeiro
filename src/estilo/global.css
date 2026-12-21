@@ -6,21 +6,41 @@
   --color-fundo: var(--fundo);
   --color-superficie: var(--superficie);
   --color-borda: var(--borda);
+  --color-borda-forte: var(--borda-forte);
   --color-texto: var(--texto);
   --color-texto-suave: var(--texto-suave);
   --color-texto-fraco: var(--texto-fraco);
   --color-destaque: var(--destaque);
   --color-destaque-texto: var(--destaque-texto);
   --color-destaque-suave: var(--destaque-suave);
+  --color-bege: var(--bege);
+  --color-entrada: var(--entrada);
+  --color-saida: var(--saida);
+  --color-atrasado: var(--atrasado);
+  --color-atrasado-fundo: var(--atrasado-fundo);
   --color-erro: var(--erro);
   --color-sucesso: var(--sucesso);
   --color-aviso: var(--aviso);
-  --color-entrou: var(--entrou);
-  --color-marca-bege: var(--marca-bege);
   --font-sans: var(--fonte);
+  --font-titulo: var(--fonte-titulo);
   --radius-sm: var(--raio-sm);
   --radius-md: var(--raio);
   --radius-lg: var(--raio-lg);
+  --spacing-secao: var(--esp-secao);
+  --spacing-titulo: var(--esp-titulo);
+  --spacing-item: var(--esp-item);
+  --spacing-lado: var(--esp-lado);
+  --spacing-fim: var(--esp-fim);
+}
+
+@custom-variant baixa (html[data-baixa] &);
+
+/* Quatro fileiras de 44px mais os três vãos do Teclado. */
+html {
+  --min-teclado: calc(4 * 44px + 3 * 8px);
+}
+html[data-baixa] {
+  --min-teclado: calc(4 * 44px + 3 * 4px);
 }
 
 html {
@@ -28,12 +48,15 @@ html {
   color: var(--texto);
   font-family: var(--fonte);
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  font-feature-settings: "cv11", "ss01";
 }
 
 body {
   margin: 0;
-  min-height: 100dvh;
+  min-height: var(--altura-visivel);
   line-height: 1.5;
+  overscroll-behavior-y: none;
 }
 
 /* Inputs com 16px ou mais evitam zoom automático no iOS */
@@ -41,10 +64,59 @@ input, select, textarea {
   font-size: 16px;
 }
 
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 :focus-visible {
   outline: 2px solid var(--destaque);
   outline-offset: 2px;
 }
 
-/* Valores sempre com números tabulares */
-.valor { font-variant-numeric: tabular-nums; }
+/* Campos já mudam a borda no foco; o contorno extra fica pesado. */
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+.numeros {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rolagem horizontal sem barra (chips) */
+.sem-barra {
+  scrollbar-width: none;
+}
+.sem-barra::-webkit-scrollbar {
+  display: none;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.5;
+}
+
+/* Nos detalhes da conta, a mensagem do primeiro vencimento também precisa caber. */
+.detalhes-fixa {
+  container: fixa / size;
+}
+
+@container fixa (height < 720px) {
+  .detalhes-fixa > .overflow-y-auto {
+    gap: 8px;
+  }
+}
+
+@container fixa (height < 660px) {
+  .detalhes-fixa[data-aviso] > :first-child {
+    height: 44px;
+  }
+  .detalhes-fixa[data-aviso] > .overflow-y-auto {
+    padding-bottom: 4px;
+  }
+  .detalhes-fixa[data-aviso] > .overflow-y-auto > button {
+    min-height: 44px;
+  }
+}
