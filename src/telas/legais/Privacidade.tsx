@@ -10,12 +10,12 @@ export function Privacidade() {
         <p>Última atualização: {APP.atualizadoEm}</p>
 
         <h2>O que guardamos</h2>
-        <p>Seu nome e e-mail, os lançamentos, os clientes e as contas fixas da empresa ficam na nuvem, no Supabase. O app também mantém uma cópia no aparelho.</p>
+        <p>Guardamos nome, e-mail, lançamentos, clientes e contas fixas na nuvem (Supabase), com uma cópia no aparelho.</p>
 
         <h2>Quem pode ver</h2>
-        <p>No app, só as pessoas da mesma empresa têm acesso aos dados dela.</p>
+        <p>Só as pessoas da mesma empresa veem os dados dela no app.</p>
 
-        <h2>Como pedir para apagar os dados</h2>
+        <h2>Como pedir a exclusão</h2>
         <p>Fale com os responsáveis pela {APP.responsavel}{APP.contato && <> pelo e-mail <a className="underline" href={`mailto:${APP.contato}`}>{APP.contato}</a></>}.</p>
       </article>
     </Layout>

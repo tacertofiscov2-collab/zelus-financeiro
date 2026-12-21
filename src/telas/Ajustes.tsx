@@ -33,7 +33,7 @@ export function Ajustes() {
   return (
     <Layout>
       <Titulo>Ajustes</Titulo>
-      <Pagina>
+      <Pagina className="min-[480px]:gap-5">
         <Grupo titulo="Empresa">
           <Lista>
             <Linha rotulo="Nome" valor={empresa?.nome} abrir={() => setFolha('empresa')} />

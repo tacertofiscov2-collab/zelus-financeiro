@@ -242,7 +242,7 @@ function PassoCaixa({ concluir }: { concluir: () => void }) {
   }
   return (
     <div className="flex min-h-0 flex-auto flex-col">
-      <h1 className="pt-4 font-titulo text-[30px] leading-tight">Quanto a {empresa?.nome ?? 'empresa'} tem em caixa hoje?</h1>
+      <h1 className="pt-4 baixa:pt-2 font-titulo text-[30px] leading-tight">Quanto a {empresa?.nome ?? 'empresa'} tem em caixa hoje?</h1>
       <p className="mt-2 text-texto-suave">O que tem no banco e em dinheiro, hoje. É a partir daqui que o app conta o caixa.</p>
       <EntradaValor aoMudar={setValor} />
       <div className="flex flex-col gap-1 pt-3">

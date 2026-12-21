@@ -22,7 +22,7 @@ export function EntradaValor({ inicial, aoMudar, cor, substituir = false }: Prop
   const tamanho = numero.length <= 9 ? 'text-[min(60px,75cqh,15cqw)]' : 'text-[min(48px,75cqh,10cqw)]'
   return (
     <div className="flex min-h-[calc(var(--min-teclado)_+_44px)] flex-auto flex-col">
-      <div className="flex min-h-11 max-h-[92px] flex-[1_2_92px] items-center justify-center [container-type:size]">
+      <div className="flex min-h-11 flex-[1_2_92px] items-center justify-center [container-type:size]">
         <p aria-live="polite" className={`flex items-start gap-1.5 leading-none ${valor === '' ? '' : cor === 'entrada' ? 'text-entrada' : cor === 'saida' ? 'text-saida' : ''}`}>
           <span className="mt-[0.3em] text-[22px] font-medium text-texto-suave">R$</span>
           <span className={`font-titulo tracking-[-0.01em] ${tamanho} ${valor === '' ? 'opacity-35' : ''}`}>{numero}</span>
