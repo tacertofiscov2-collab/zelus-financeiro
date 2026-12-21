@@ -32,8 +32,6 @@ class Uso:
 
     def login(self, nome, novo=False):
         p = self.p
-        if novo:
-            p.get_by_label('Seu nome').fill(nome)
         p.get_by_label('E-mail').fill(nome.lower() + '@zelus.test')
         p.get_by_label('Senha', exact=True).fill(self.senha)
         self.botao('Criar conta' if novo else 'Entrar$')
@@ -49,19 +47,16 @@ class Uso:
         p = self.p
         p.goto(BASE + '/criar-conta')
         self.login('Paulo', True)
-        p.get_by_label('Nome da empresa').fill('Empresa Teste')
-        self.botao('Criar empresa')
-        codigo = p.locator('[data-codigo]').inner_text().strip()
-        self.botao('Fazer isso depois')
-        self.valor(5000)
-        self.botao('Concluir')
-        self.botao('Pular')
         p.wait_for_url(BASE + '/')
+        self.botao('Agora não')
+        self.ir('/empresa')
+        self.botao('Convidar quem lança com você')
+        codigo = p.locator('[data-codigo]').inner_text().strip()
+        p.get_by_label('Fechar', exact=True).click()
         self.sair()
         p.goto(BASE + '/convite/' + codigo)
         self.botao('Criar minha conta')
         self.login('Lucas', True)
-        self.botao('Entrar na empresa')
         p.get_by_label('Lançando como Lucas').wait_for()
 
     def agir(self, acao, i):

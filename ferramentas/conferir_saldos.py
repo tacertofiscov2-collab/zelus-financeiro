@@ -14,7 +14,7 @@ def conferir(p, hoje, ir):
     dia, mes = str(hoje), str(hoje)[:7]
     ate = str(hoje + timedelta(days=30))
     saldo = d['empresa']['saldoInicial']
-    caixa = saldo['valor']
+    caixa = saldo['valor'] if saldo else 0
     lucro = receber = pagar = entrou = fixos = 0
     meta = d['empresa'].get('meta')
     clientes = {c['id']: 0 for c in d.get('clientes', [])}
@@ -28,7 +28,7 @@ def conferir(p, hoje, ir):
                 else:
                     pagar -= v
             continue
-        if l['data'] >= saldo['data']:
+        if saldo is None or l['data'] >= saldo['data']:
             caixa += v
         if l['categoria'] in ('aporte', 'retirada'):
             continue

@@ -107,3 +107,6 @@ Por quê: achado na conferência do publicado com o banco de verdade (cadastro f
 
 ## 030 — Simulação local reproduzível
 A simulação e a conferência usam o build local na porta 4173. O teste bloqueia o service worker para evitar cópia antiga e simula apenas o carregamento da telemetria da Vercel, ausente na prévia. O calendário do Playwright avança um dia a cada dez ações. As animações usam o relógio nativo da página para a duração dos movimentos não depender da data simulada. O total é a soma dos tempos reais de cada navegador, inclusive quando executados em paralelo. Sem nova dependência do projeto.
+
+## 031 — Cadastro direto e lembrete
+Cadastro usa o nome editável derivado do e-mail e recupera o convite já guardado pelo link. Um novo cadastro fora de convite começa com a empresa Zelus Planejados, saldo inicial ausente e listas vazias. Lembretes usam horário de São Paulo. A reserva no banco impede envio duplicado para a mesma pessoa no mesmo dia. A entrega usa o aparelho ligado mais recente, e sair da conta revoga a inscrição daquele navegador.
