@@ -1,41 +1,37 @@
-import { Layout } from '../../componentes/Layout'
+import { Layout, Voltar } from '../../componentes/Layout'
 import { APP } from '../../dados/app'
 
-// Modelo da skill lancamento (LGPD). Ajustar os trechos marcados com <> aos dados reais do BRIEF.md.
-// Não prometer o que o app não faz: apague o que não se aplica.
 export function Privacidade() {
   return (
-    <Layout>
-      <article className="flex flex-col gap-4 pt-6 text-texto [&_h2]:mt-4 [&_h2]:font-semibold [&_p]:text-texto-suave">
-        <h1 className="text-2xl font-semibold">Política de Privacidade</h1>
+    <Layout abas={false}>
+      <Voltar />
+      <article className="flex flex-col gap-3 px-lado pt-2 pb-fim [&_h2]:mt-5 [&_h2]:font-semibold [&_p]:text-texto-suave">
+        <h1 className="font-titulo text-[30px] leading-tight">Política de Privacidade</h1>
         <p>Última atualização: {APP.atualizadoEm}</p>
 
         <h2>Quem somos</h2>
-        <p>O {APP.nome} é operado por {APP.responsavel}{APP.documento ? `, CNPJ ${APP.documento}` : ''}, {APP.cidade}. Contato para assuntos de privacidade: {APP.contato}.</p>
+        <p>O {APP.nome} é o controle financeiro interno da {APP.responsavel}. Assuntos de privacidade: fale com os responsáveis pela {APP.responsavel}.</p>
 
-        <h2>Quais dados coletamos</h2>
-        <p>&lt;Liste os dados reais. Ex.: nome e e-mail ao criar conta; os registros que você cadastra.&gt; Também coletamos dados técnicos de uso de forma agregada (páginas acessadas, tipo de aparelho) para medir e melhorar o app. &lt;Se os dados ficam só no aparelho, diga isso aqui.&gt;</p>
+        <h2>Quais dados guardamos</h2>
+        <p>O e-mail de acesso da empresa, o nome e a função de quem usa o app e os lançamentos que vocês fazem (valor, data, categoria, descrição e quem lançou). Nesta versão de teste, tudo fica guardado no próprio aparelho. Também medimos visitas de forma agregada, sem cookies, para saber se o app está sendo usado.</p>
 
         <h2>Para que usamos</h2>
-        <p>Para fazer o app funcionar, responder seus contatos e melhorar o serviço. Não vendemos seus dados.</p>
+        <p>Só para o app funcionar: mostrar o caixa, a projeção e quem lançou o quê. Não vendemos nem compartilhamos os dados para publicidade.</p>
 
         <h2>Base legal</h2>
-        <p>Execução do serviço que você pediu (LGPD, art. 7º, V); consentimento, quando pedido (art. 7º, I); legítimo interesse para métricas agregadas (art. 7º, IX).</p>
+        <p>Execução do serviço que vocês pediram (LGPD, art. 7º, V) e legítimo interesse para medir o uso de forma agregada (art. 7º, IX).</p>
 
         <h2>Com quem compartilhamos</h2>
-        <p>Só com fornecedores necessários para o app funcionar, como hospedagem (Vercel) &lt;e banco de dados (Supabase), se houver&gt;, ou quando a lei ou uma ordem judicial exigir.</p>
+        <p>Com a hospedagem do app (Vercel) e, quando os dados passarem a ficar na nuvem, com o banco de dados (Supabase). Ou quando a lei ou uma ordem judicial exigir.</p>
 
         <h2>Por quanto tempo guardamos</h2>
-        <p>Enquanto sua conta existir ou pelo tempo exigido por lei. Registros de acesso são guardados por 6 meses (Marco Civil da Internet, art. 15).</p>
+        <p>Enquanto a empresa usar o app. Registros de acesso são guardados por 6 meses (Marco Civil da Internet, art. 15).</p>
 
-        <h2>Seus direitos</h2>
-        <p>Você pode pedir confirmação de tratamento, acesso, correção, anonimização ou exclusão, portabilidade, informação sobre compartilhamento e revogação do consentimento (LGPD, art. 18). Peça por {APP.contato}. Respondemos em até 15 dias.</p>
+        <h2>Direitos</h2>
+        <p>Vocês podem pedir acesso, correção, exclusão ou cópia dos dados (LGPD, art. 18) aos responsáveis pela empresa. Respondemos em até 15 dias. A planilha em Ajustes já entrega todos os lançamentos.</p>
 
         <h2>Segurança</h2>
-        <p>Usamos conexão criptografada (HTTPS), controle de acesso aos dados e fornecedores com práticas de segurança reconhecidas. Se houver incidente com risco relevante, avisaremos você e a ANPD.</p>
-
-        <h2>Cookies</h2>
-        <p>Não usamos cookies de rastreamento. A medição de visitas é feita sem cookies.</p>
+        <p>Conexão criptografada (HTTPS) e senha guardada só como código, nunca em texto. Se houver incidente com risco relevante, avisaremos vocês e a ANPD.</p>
 
         <h2>Mudanças</h2>
         <p>Se esta política mudar, avisaremos no app e atualizaremos a data acima.</p>

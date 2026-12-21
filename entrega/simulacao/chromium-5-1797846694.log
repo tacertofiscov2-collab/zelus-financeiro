@@ -1,0 +1,45 @@
+Namespace(semente=5, motor='chromium', minutos=10.0, altura=800, data=datetime.date(2028, 1, 31))
+1 28.9 2028-01-31 Lucas salario
+2 39.7 2028-01-31 Lucas extrato
+3 49.6 2028-01-31 Lucas hoje
+4 59.7 2028-01-31 Lucas pular
+5 80.2 2028-01-31 Lucas desfazer
+6 98.4 2028-01-31 Lucas alterar
+7 113.3 2028-01-31 Lucas cliente
+8 133.7 2028-01-31 Lucas tirar
+9 145.1 2028-01-31 Lucas mes
+10 152.8 2028-01-31 Lucas hoje
+saldos (510000, 10000, 0, 112500, 184200, 112300, 1)
+11 188.5 2028-02-01 Lucas futuro
+12 201.9 2028-02-01 Lucas fixa
+13 214.0 2028-02-01 Lucas trocar
+14 220.2 2028-02-01 Paulo renomear
+15 226.8 2028-02-01 Paulo meta
+16 237.4 2028-02-01 Paulo ontem
+17 249.2 2028-02-01 Paulo meta
+18 257.1 2028-02-01 Paulo editar
+19 270.7 2028-02-01 Paulo desligar
+20 284.1 2028-02-01 Paulo cliente
+saldos (575100, -25600, 99300, 173700, 17900, 186300, 2)
+21 302.5 2028-02-02 Paulo concluir
+22 307.2 2028-02-02 Paulo voltar
+23 310.0 2028-02-02 Paulo pagar
+24 325.0 2028-02-02 Paulo excluir
+25 346.5 2028-02-02 Paulo recarregar
+26 356.4 2028-02-02 Paulo meta
+27 368.1 2028-02-02 Paulo editar
+28 386.5 2028-02-02 Paulo excluir
+29 405.3 2028-02-02 Paulo voltar
+30 411.4 2028-02-02 Paulo alterar
+Traceback (most recent call last):
+  File "/workspace/zelus-financeiro/ferramentas/simular_uso.py", line 79, in <module>
+    print('saldos', conferir(p, uso.hoje, uso.ir), file=log)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/zelus-financeiro/ferramentas/conferir_saldos.py", line 12, in conferir
+    ir('/empresa')
+  File "/workspace/zelus-financeiro/ferramentas/acoes_uso.py", line 21, in ir
+    self.verificar()
+  File "/workspace/zelus-financeiro/ferramentas/simular_uso.py", line 63, in verificar
+    assert not erros and not falhas, (erros, falhas, p.url)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (['Failed to load resource: the server responded with a status of 404 (Not Found)', 'Failed to load resource: the server responded with a status of 404 (Not Found)', 'Failed to load resource: the server responded with a status of 404 (Not Found)'], [], 'http://localhost:4173/empresa')

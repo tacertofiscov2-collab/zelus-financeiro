@@ -1,0 +1,25 @@
+Namespace(semente=3, motor='chromium', minutos=10.0, altura=844, data=datetime.date(2028, 2, 29))
+1 14.8 2028-02-29 Lucas futuro
+2 20.8 2028-02-29 Lucas concluir
+3 26.4 2028-02-29 Lucas tirar
+4 32.2 2028-02-29 Lucas desligar
+5 42.5 2028-02-29 Lucas meta
+6 48.0 2028-02-29 Lucas ontem
+7 57.2 2028-02-29 Lucas voltar
+8 62.2 2028-02-29 Lucas extrato
+9 71.7 2028-02-29 Lucas desfazer
+10 86.5 2028-02-29 Lucas alterar
+Traceback (most recent call last):
+  File "/workspace/zelus-financeiro/ferramentas/simular_uso.py", line 76, in <module>
+    uso.agir(acao, i)
+  File "/workspace/zelus-financeiro/ferramentas/acoes_uso.py", line 128, in agir
+    assert dados(p)['clientes'] != d['clientes']
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/zelus-financeiro/ferramentas/acoes_fixas.py", line 9, in fixa
+    self.ir(rota)
+  File "/workspace/zelus-financeiro/ferramentas/acoes_uso.py", line 21, in ir
+    self.verificar()
+  File "/workspace/zelus-financeiro/ferramentas/simular_uso.py", line 63, in verificar
+    assert not erros and not falhas, (erros, falhas, p.url)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ([], ['corte Funcionários\n1 salário\n−R$\xa0805,00'], 'http://localhost:4173/empresa/contas-fixas')

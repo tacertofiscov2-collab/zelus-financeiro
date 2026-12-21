@@ -1,0 +1,68 @@
+Namespace(semente=6, motor='webkit', minutos=11.0, altura=548, data=datetime.date(2027, 12, 31))
+1 53.3 2027-12-31 Lucas desfazer
+2 91.2 2027-12-31 Lucas alterar
+3 118.9 2027-12-31 Lucas trocar
+4 127.4 2027-12-31 Paulo hoje
+5 139.7 2027-12-31 Paulo ontem
+6 151.7 2027-12-31 Paulo desligar
+7 162.6 2027-12-31 Paulo concluir
+8 172.8 2027-12-31 Paulo voltar
+9 176.8 2027-12-31 Paulo meta
+10 188.9 2027-12-31 Paulo futuro
+saldos (320500, -262900, 0, 72700, 72600, 46700, 1)
+11 211.7 2028-01-01 Paulo fixa
+12 223.5 2028-01-01 Paulo editar
+13 252.9 2028-01-01 Paulo cliente
+14 270.2 2028-01-01 Paulo recarregar
+15 286.8 2028-01-01 Paulo pular
+16 310.7 2028-01-01 Paulo extrato
+17 320.3 2028-01-01 Paulo pagar
+18 350.5 2028-01-01 Paulo tirar
+19 357.5 2028-01-01 Paulo hoje
+20 367.3 2028-01-01 Paulo cliente
+saldos (246000, -74500, 0, 134100, 0, 252000, 3)
+21 387.9 2028-01-02 Paulo meta
+22 392.6 2028-01-02 Paulo excluir
+23 402.6 2028-01-02 Paulo renomear
+24 406.4 2028-01-02 Paulo salario
+25 411.7 2028-01-02 Paulo mes
+26 414.4 2028-01-02 Paulo concluir
+27 417.3 2028-01-02 Paulo pagar
+28 433.5 2028-01-02 Paulo meta
+29 437.8 2028-01-02 Paulo tirar
+30 441.6 2028-01-02 Paulo mes
+saldos (226600, -93900, 0, 385900, 0, 271400, 3)
+31 450.2 2028-01-03 Paulo desligar
+32 455.9 2028-01-03 Paulo alterar
+33 465.1 2028-01-03 Paulo trocar
+34 469.8 2028-01-03 Lucas hoje
+35 473.3 2028-01-03 Lucas ontem
+36 479.6 2028-01-03 Lucas extrato
+37 482.2 2028-01-03 Lucas recarregar
+38 487.5 2028-01-03 Lucas salario
+39 492.7 2028-01-03 Lucas voltar
+40 494.9 2028-01-03 Lucas fixa
+saldos (67600, -252900, 0, 459200, 0, 485400, 3)
+41 513.8 2028-01-04 Lucas cliente
+42 521.0 2028-01-04 Lucas cliente
+43 527.8 2028-01-04 Lucas hoje
+44 540.9 2028-01-04 Lucas editar
+45 552.8 2028-01-04 Lucas renomear
+46 558.7 2028-01-04 Lucas pular
+47 574.7 2028-01-04 Lucas futuro
+48 583.1 2028-01-04 Lucas desfazer
+49 593.4 2028-01-04 Lucas excluir
+50 603.5 2028-01-04 Lucas meta
+saldos (68000, -252500, 3200, 595800, 97300, 488200, 5)
+51 627.9 2028-01-05 Lucas cliente
+52 640.3 2028-01-05 Lucas meta
+53 647.8 2028-01-05 Lucas fixa
+54 656.7 2028-01-05 Lucas pagar
+55 671.9 2028-01-05 Lucas meta
+56 676.8 2028-01-05 Lucas cliente
+57 685.8 2028-01-05 Lucas desfazer
+58 706.1 2028-01-05 Lucas futuro
+59 717.0 2028-01-05 Lucas salario
+60 723.9 2028-01-05 Lucas trocar
+saldos (147400, -173100, 83400, 684300, 247900, 643500, 7)
+OK 60 742.8647838429999

@@ -1,0 +1,46 @@
+Namespace(semente=3, motor='chromium', minutos=10.0, altura=844, data=datetime.date(2028, 2, 29))
+1 23.7 2028-02-29 Lucas futuro
+2 35.8 2028-02-29 Lucas concluir
+3 47.9 2028-02-29 Lucas tirar
+4 57.7 2028-02-29 Lucas desligar
+5 63.7 2028-02-29 Lucas meta
+6 73.3 2028-02-29 Lucas ontem
+7 84.6 2028-02-29 Lucas voltar
+8 91.7 2028-02-29 Lucas extrato
+9 99.4 2028-02-29 Lucas desfazer
+10 115.4 2028-02-29 Lucas alterar
+saldos (557500, 74800, 0, 90200, 166500, 80700, 1)
+11 153.6 2028-03-01 Lucas cliente
+12 172.8 2028-03-01 Lucas pular
+13 189.8 2028-03-01 Lucas fixa
+14 203.0 2028-03-01 Lucas excluir
+15 220.7 2028-03-01 Lucas meta
+16 231.0 2028-03-01 Lucas hoje
+17 246.8 2028-03-01 Lucas cliente
+18 264.0 2028-03-01 Lucas salario
+19 272.1 2028-03-01 Lucas renomear
+20 281.3 2028-03-01 Lucas recarregar
+saldos (416700, -140800, 0, 165700, 51600, 144500, 3)
+21 304.7 2028-03-02 Lucas pagar
+22 322.6 2028-03-02 Lucas hoje
+23 336.6 2028-03-02 Lucas trocar
+24 345.6 2028-03-02 Paulo mes
+25 353.4 2028-03-02 Paulo editar
+26 375.0 2028-03-02 Paulo salario
+27 387.7 2028-03-02 Paulo desligar
+28 402.3 2028-03-02 Paulo recarregar
+29 413.7 2028-03-02 Paulo voltar
+30 419.2 2028-03-02 Paulo concluir
+saldos (135000, -422500, 0, 310000, 51600, 361000, 3)
+31 446.7 2028-03-03 Paulo hoje
+32 461.0 2028-03-03 Paulo renomear
+33 470.1 2028-03-03 Paulo tirar
+34 477.6 2028-03-03 Paulo pular
+35 498.4 2028-03-03 Paulo meta
+36 505.5 2028-03-03 Paulo pagar
+37 527.0 2028-03-03 Paulo hoje
+38 535.9 2028-03-03 Paulo desfazer
+39 555.8 2028-03-03 Paulo cliente
+40 576.2 2028-03-03 Paulo trocar
+saldos (20900, -536600, 0, 433700, 62400, 470300, 4)
+OK 40 603.904594717

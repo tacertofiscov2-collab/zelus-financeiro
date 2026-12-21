@@ -1,0 +1,35 @@
+Namespace(semente=2, motor='webkit', minutos=10.0, altura=677, data=datetime.date(2028, 2, 28))
+1 47.6 2028-02-28 Lucas fixa
+2 81.2 2028-02-28 Lucas recarregar
+3 95.4 2028-02-28 Lucas concluir
+4 109.0 2028-02-28 Lucas pular
+5 141.8 2028-02-28 Lucas cliente
+6 162.3 2028-02-28 Lucas tirar
+7 179.2 2028-02-28 Lucas hoje
+8 196.6 2028-02-28 Lucas editar
+9 223.9 2028-02-28 Lucas alterar
+10 244.8 2028-02-28 Lucas renomear
+saldos (464000, -36000, 0, 237300, 111500, 140900, 2)
+11 286.1 2028-02-29 Lucas mes
+12 294.1 2028-02-29 Lucas meta
+13 305.6 2028-02-29 Lucas desligar
+14 321.0 2028-02-29 Lucas extrato
+15 335.5 2028-02-29 Lucas trocar
+16 347.5 2028-02-29 Paulo voltar
+17 356.2 2028-02-29 Paulo cliente
+18 381.3 2028-02-29 Paulo futuro
+19 402.9 2028-02-29 Paulo excluir
+20 432.8 2028-02-29 Paulo desfazer
+saldos (411600, -88400, 0, 319100, 214400, 217100, 3)
+21 489.1 2028-03-01 Paulo ontem
+22 505.0 2028-03-01 Paulo pagar
+23 532.2 2028-03-01 Paulo hoje
+24 542.4 2028-03-01 Paulo salario
+25 561.9 2028-03-01 Paulo meta
+26 581.2 2028-03-01 Paulo cliente
+27 602.5 2028-03-01 Paulo hoje
+28 622.4 2028-03-01 Paulo alterar
+29 646.3 2028-03-01 Paulo fixa
+30 659.2 2028-03-01 Paulo meta
+saldos (30700, -285200, 0, 396300, 96600, 351900, 4)
+OK 30 688.544354381

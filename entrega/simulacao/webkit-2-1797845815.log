@@ -1,0 +1,17 @@
+Namespace(semente=2, motor='webkit', minutos=10.0, altura=677, data=datetime.date(2028, 2, 28))
+1 35.3 2028-02-28 Lucas fixa
+2 54.6 2028-02-28 Lucas recarregar
+3 70.8 2028-02-28 Lucas concluir
+4 84.1 2028-02-28 Lucas pular
+5 101.0 2028-02-28 Lucas cliente
+6 107.4 2028-02-28 Lucas tirar
+7 113.7 2028-02-28 Lucas hoje
+8 123.5 2028-02-28 Lucas editar
+Traceback (most recent call last):
+  File "/workspace/zelus-financeiro/ferramentas/simular_uso.py", line 75, in <module>
+    print(i, round(time.monotonic()-inicio, 1), uso.hoje, uso.pessoa, acao, file=log)
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/zelus-financeiro/ferramentas/acoes_uso.py", line 171, in agir
+    self.valor(1)
+        ^^^^^^^^^^
+AssertionError

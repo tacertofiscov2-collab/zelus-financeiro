@@ -31,3 +31,4 @@ dist-ssr
 # Gerados
 MAPA_CODIGO.md
 dev-dist
+.deploy/

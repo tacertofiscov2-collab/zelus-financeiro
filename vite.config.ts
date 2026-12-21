@@ -11,7 +11,8 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon-32.png', 'icons/apple-touch-icon.png', 'marca/logo.png'],
+      includeAssets: ['favicon.svg', 'marca/logo.svg', 'marca/z.svg', 'icons/apple-touch-icon.png'],
+      workbox: { importScripts: ['lembretes-sw.js'], globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'] },
       manifest: {
         name: APP.nome,
         short_name: APP.nomeCurto,
@@ -21,8 +22,8 @@ export default defineConfig({
         scope: '/',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#faf8f5',
-        theme_color: '#faf8f5',
+        background_color: '#f5f0e8',
+        theme_color: '#f5f0e8',
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
