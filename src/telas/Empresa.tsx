@@ -6,7 +6,7 @@ import { CartaoLink, LinhaLista, Lista } from '../componentes/Basicos'
 import { Folha } from '../componentes/Folha'
 import { FolhaMeta } from '../componentes/FolhaMeta'
 import { useAviso } from '../componentes/Avisos'
-import { BotoesConvite } from './Comecar'
+import { BotoesConvite } from '../componentes/BotoesConvite'
 import { useLoja } from '../estado/Loja'
 import {
   caixaHoje, custosFixosDoMes, folego, margemDeContribuicao, pontoDeEquilibrio, projetar, resultadoDoMes, situacaoMeta, sugerirMeta,

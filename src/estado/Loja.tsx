@@ -1,7 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { criarRepositorioLocal, ErroAcesso, novoId, prepararExemplo, type Convite, type Dados, type Repositorio } from '../dados/repositorio'
+import { criarRepositorioLocal, ErroAcesso, novoId, type Convite, type Dados, type Repositorio } from '../dados/repositorio'
 import { criarRepositorioSupabase, temSupabase } from '../dados/supabase'
-import { EMAIL_EXEMPLO, montarExemplo, PREFIXO_EXEMPLO, VERSAO_APP, VERSAO_EXEMPLO_CHAVE } from '../dados/exemplo'
+import { esquecerConvite, lerConvite } from '../dados/convite'
+import { APP } from '../dados/app'
+import { desligarLembreteAoSair } from '../dados/lembrete'
 import { hoje, mesDe } from '../dados/datas'
 import { useAviso } from '../componentes/Avisos'
 import type { Cliente, Conta, ContaFixa, Empresa, Lancamento, Meta, NovaContaFixa, NovoLancamento, RegistroFixa, Socio } from '../dados/tipos'
@@ -27,14 +29,11 @@ type Estado = {
 type Acoes = {
   entrar: (email: string, senha: string) => Promise<void>
   criarConta: (nome: string, email: string, senha: string) => Promise<void>
-  entrarComExemplo: () => Promise<void>
   sair: () => Promise<void>
   pedirNovaSenha: (email: string) => Promise<void>
   trocarSenha: (senha: string) => Promise<void>
   recarregar: () => Promise<void>
-  criarEmpresa: (nomeEmpresa: string) => Promise<void>
   verConvite: (codigo: string) => Promise<Convite | null>
-  entrarNaEmpresa: (codigo: string) => Promise<void>
   salvarEmpresa: (mudancas: Pick<Empresa, 'nome' | 'saldoInicial'>) => Promise<boolean>
   salvarPerfil: (nome: string) => Promise<boolean>
   lancar: (novos: NovoLancamento[]) => Promise<Lancamento[] | null>
@@ -50,32 +49,12 @@ type Acoes = {
   pularContaFixa: (o: Ocorrencia) => Promise<boolean>
 }
 
-type Loja = Estado & Acoes & { eu: Socio | null; exemplo: boolean; podeAlterar: (l: { socioId: string }) => boolean }
+type Loja = Estado & Acoes & { eu: Socio | null; podeAlterar: (l: { socioId: string }) => boolean }
 
 const Contexto = createContext<Loja | null>(null)
 
 const VAZIO: Estado = { pronto: false, conta: null, carregado: false, erroCarga: false, empresa: null, socios: [], lancamentos: [], contasFixas: [], registros: [], clientes: [], meuSocioId: null }
-const MODO = 'zelus:modo'
 const CACHE = 'zelus:copia:'
-
-// Grava o exemplo no celular junto com a versão do app.
-function gravarExemplo() {
-  const { empresa, contas } = montarExemplo(hoje())
-  prepararExemplo(PREFIXO_EXEMPLO, empresa, contas, EMAIL_EXEMPLO)
-  for (const c of Object.values(contas)) localStorage.removeItem(CACHE + c.id)
-  localStorage.setItem(VERSAO_EXEMPLO_CHAVE, VERSAO_APP)
-}
-
-// Ao abrir no modo exemplo: se o app mudou de versão, o exemplo guardado é de antes e é gerado de novo.
-function modoExemplo(): boolean {
-  try {
-    if (localStorage.getItem(MODO) !== 'exemplo') return false
-    if (localStorage.getItem(VERSAO_EXEMPLO_CHAVE) !== VERSAO_APP) gravarExemplo()
-    return true
-  } catch {
-    return false
-  }
-}
 
 const lerCopia = (id: string): Dados | null => {
   try { return JSON.parse(localStorage.getItem(CACHE + id) ?? 'null') as Dados | null } catch { return null }
@@ -93,10 +72,7 @@ const mensagem = (e: unknown) => MENSAGEM[e instanceof ErroAcesso ? e.motivo : '
 
 export function LojaProvider({ children }: { children: ReactNode }) {
   const aviso = useAviso()
-  const real = useMemo(() => (temSupabase ? criarRepositorioSupabase() : criarRepositorioLocal()), [])
-  const deExemplo = useMemo(() => criarRepositorioLocal(PREFIXO_EXEMPLO), [])
-  const [exemplo, setExemplo] = useState(modoExemplo)
-  const repo = exemplo ? deExemplo : real
+  const repo = useMemo(() => (temSupabase ? criarRepositorioSupabase() : criarRepositorioLocal()), [])
 
   const [estado, setEstado] = useState<Estado>(VAZIO)
   const atual = useRef(estado)
@@ -110,7 +86,24 @@ export function LojaProvider({ children }: { children: ReactNode }) {
     try {
       for (let tentativa = 0; ; tentativa++) {
         const versao = escrita.current.versao
-        const dados = await r.carregar()
+        let dados = await r.carregar()
+        if (g !== geracao.current) return
+        if (!dados.empresa) {
+          const codigo = lerConvite()
+          try {
+            if (codigo) {
+              await r.entrarNaEmpresa(codigo, conta.nome)
+              esquecerConvite()
+            } else {
+              await r.criarEmpresa(APP.empresa, conta.nome)
+            }
+          } catch (erro) {
+            // Outra aba pode ter terminado o cadastro da mesma conta.
+            dados = await r.carregar()
+            if (!dados.empresa) throw erro
+          }
+          if (!dados.empresa) dados = await r.carregar()
+        }
         if (g !== geracao.current) return
         const mexeu = escrita.current.pendentes > 0 || escrita.current.versao !== versao
         if (mexeu && tentativa < 3) {
@@ -210,40 +203,23 @@ export function LojaProvider({ children }: { children: ReactNode }) {
         await repo.criarConta(nome, email, senha)
         await iniciar(repo)
       },
-      async entrarComExemplo() {
-        gravarExemplo()
-        localStorage.setItem(MODO, 'exemplo')
-        if (exemplo) {
-          await iniciar(deExemplo)
-        } else {
-          geracao.current++
-          setEstado(VAZIO)
-          setExemplo(true)
-        }
-      },
       async sair() {
-        geracao.current++
         const conta = atual.current.conta
+        try {
+          if (conta) await gravando(() => desligarLembreteAoSair(conta.id))
+        } catch {
+          aviso('Não deu para desativar os lembretes neste aparelho. Tente sair de novo.')
+          return
+        }
+        geracao.current++
         await repo.sair()
         if (conta) localStorage.removeItem(CACHE + conta.id)
-        if (exemplo) {
-          localStorage.removeItem(MODO)
-          setExemplo(false)
-        }
         setEstado({ ...VAZIO, pronto: true })
       },
       pedirNovaSenha: (email) => repo.pedirNovaSenha(email),
       trocarSenha: (senha) => repo.trocarSenha(senha),
       recarregar,
-      async criarEmpresa(nomeEmpresa) {
-        await repo.criarEmpresa(nomeEmpresa, atual.current.conta?.nome ?? '')
-        await recarregar()
-      },
       verConvite: (codigo) => repo.verConvite(codigo),
-      async entrarNaEmpresa(codigo) {
-        await repo.entrarNaEmpresa(codigo, atual.current.conta?.nome ?? '')
-        await recarregar()
-      },
       async salvarEmpresa(mudancas) {
         const antes = atual.current.empresa
         if (!antes) return false
@@ -404,11 +380,11 @@ export function LojaProvider({ children }: { children: ReactNode }) {
         }
       },
     }
-  }, [repo, iniciar, recarregar, exemplo, deExemplo, aviso])
+  }, [repo, iniciar, recarregar, aviso])
 
   const eu = estado.socios.find((s) => s.id === estado.meuSocioId) ?? null
   const podeAlterar = useCallback((l: { socioId: string }) => l.socioId === estado.meuSocioId, [estado.meuSocioId])
-  const valor = useMemo(() => ({ ...estado, ...acoes, eu, exemplo, podeAlterar }), [estado, acoes, eu, exemplo, podeAlterar])
+  const valor = useMemo(() => ({ ...estado, ...acoes, eu, podeAlterar }), [estado, acoes, eu, podeAlterar])
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>
 }
 

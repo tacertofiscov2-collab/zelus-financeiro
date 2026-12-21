@@ -77,7 +77,7 @@ export function TelaDetalhe({ titulo, voltar = '/empresa', acao, children }: { t
           </button>
         ) : null}
       </div>
-      <h1 className="px-lado pt-1 font-titulo text-[28px] leading-[1.15] break-words">{titulo}</h1>
+      <h1 className="px-lado pt-1 font-titulo text-[28px] leading-[1.15] truncate">{titulo}</h1>
       <Pagina>{children}</Pagina>
     </Layout>
   )

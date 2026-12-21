@@ -55,7 +55,6 @@ export function Entrar() {
         </form>
         <div className="flex flex-col gap-1">
           <Botao variante="secundario" onClick={() => navegar('/criar-conta')}>Criar conta</Botao>
-          <Botao variante="texto" className="self-center" onClick={() => navegar('/exemplo')}>Ver com dados de exemplo</Botao>
         </div>
       </div>
       <Folha aberta={esqueci} fechar={() => setEsqueci(false)} titulo="Esqueci a senha">

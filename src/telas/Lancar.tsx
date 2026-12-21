@@ -10,7 +10,7 @@ import { primeiroNome, reais } from '../dados/formatar'
 
 // Tela inicial: abriu, digitou, lançou. Tudo sai no nome de quem está logado.
 export function Lancar() {
-  const { eu, socios, exemplo, lancar, remover } = useLoja()
+  const { eu, socios, lancar, remover } = useLoja()
   const aviso = useAviso()
   const [params] = useSearchParams()
 
@@ -35,7 +35,6 @@ export function Lancar() {
           <div className="mt-[env(safe-area-inset-top)] flex h-14 shrink-0 items-center justify-between px-5 [@media(max-height:600px)]:h-12">
             <div className="flex items-center gap-2.5">
               <img src="/marca/z.svg" alt="Zelus" className="h-7 w-auto" />
-              {exemplo ? <span className="rounded-full bg-destaque-suave px-2.5 py-1 text-[12px] font-semibold text-texto-suave">Exemplo</span> : null}
             </div>
             <div className="flex items-center gap-2" aria-label={`Lançando como ${eu?.nome ?? ''}`}>
               <Avatar socio={eu ?? undefined} socios={socios} tamanho={30} />

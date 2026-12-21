@@ -6,15 +6,13 @@ import { VitePWA } from 'vite-plugin-pwa'
 import { APP } from './src/dados/app.ts'
 
 export default defineConfig({
-  // Muda a cada publicação: o exemplo guardado no celular é gerado de novo quando a versão muda.
-  define: { 'import.meta.env.VITE_VERSAO_APP': JSON.stringify(process.env.VERCEL_GIT_COMMIT_SHA || process.env.VERCEL_DEPLOYMENT_ID || String(Date.now())) },
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'marca/logo.svg', 'marca/z.svg', 'icons/apple-touch-icon.png'],
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'] },
+      workbox: { importScripts: ['lembretes-sw.js'], globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'] },
       manifest: {
         name: APP.nome,
         short_name: APP.nomeCurto,

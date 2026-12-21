@@ -13,9 +13,10 @@ import { useLoja } from '../estado/Loja'
 import { dataCurta, hoje, somarDias } from '../dados/datas'
 import { reais } from '../dados/formatar'
 import { baixar, gerarPlanilha } from '../dados/planilha'
-import { instalacao } from '../dados/instalacao'
+import { FolhaInstalar } from '../componentes/FolhaInstalar'
+import { FolhaLembrete } from '../componentes/FolhaLembrete'
 
-type Folhas = 'empresa' | 'perfil' | 'saldo' | 'instalar' | 'sair' | null
+type Folhas = 'empresa' | 'perfil' | 'saldo' | 'instalar' | 'lembrete' | 'sair' | null
 
 export function Ajustes() {
   const loja = useLoja()
@@ -28,7 +29,7 @@ export function Ajustes() {
     if (params.get('saldo')) setParams({}, { replace: true })
   }
   // Cada conta é de uma pessoa: aqui aparece só quem está logado (a outra pessoa aparece só na Empresa).
-  const { empresa, socios, conta, lancamentos, clientes, eu, exemplo } = loja
+  const { empresa, socios, conta, lancamentos, clientes, eu } = loja
   const saldo = empresa?.saldoInicial
 
   const baixarPlanilha = () => {
@@ -52,8 +53,9 @@ export function Ajustes() {
         <Grupo titulo="Minha conta">
           <Lista>
             <Linha rotulo="Seu nome" valor={eu?.nome} abrir={() => setFolha('perfil')} />
-            <Linha rotulo="E-mail" valor={exemplo ? 'Conta de exemplo' : conta?.email ?? ''} />
-            <Linha rotulo="Instalar na tela inicial" abrir={() => setFolha('instalar')} />
+            <Linha rotulo="E-mail" valor={conta?.email ?? ''} />
+            <Linha rotulo="Colocar na tela inicial" abrir={() => setFolha('instalar')} />
+            <Linha rotulo="Lembrete" abrir={() => setFolha('lembrete')} />
           </Lista>
         </Grupo>
 
@@ -76,7 +78,7 @@ export function Ajustes() {
 
         <Lista>
           <Linha rotulo="Privacidade" abrir={() => navegar('/privacidade')} />
-          <Linha rotulo={exemplo ? 'Sair do exemplo' : 'Sair da conta'} forte abrir={() => setFolha('sair')} semSeta />
+          <Linha rotulo="Sair da conta" forte abrir={() => setFolha('sair')} semSeta />
         </Lista>
       </Pagina>
 
@@ -84,8 +86,9 @@ export function Ajustes() {
       <FolhaPerfil aberta={folha === 'perfil'} fechar={fechar} />
       <FolhaSaldo aberta={folha === 'saldo'} fechar={fechar} />
       <FolhaInstalar aberta={folha === 'instalar'} fechar={fechar} />
-      <Folha aberta={folha === 'sair'} fechar={fechar} titulo={exemplo ? 'Sair do exemplo?' : 'Sair da conta?'}>
-        <p className="pt-1 text-texto-suave">{exemplo ? 'Os dados de exemplo somem deste celular.' : 'Para voltar, entre com o seu e‑mail e a sua senha.'}</p>
+      {conta && empresa ? <FolhaLembrete aberta={folha === 'lembrete'} fechar={fechar} instalar={() => setFolha('instalar')} usuario={conta.id} empresa={empresa.id} /> : null}
+      <Folha aberta={folha === 'sair'} fechar={fechar} titulo="Sair da conta?">
+        <p className="pt-1 text-texto-suave">Para voltar, entre com o seu e‑mail e a sua senha.</p>
         <div className="flex flex-col gap-3 pt-6">
           <Botao onClick={() => { fechar(); void loja.sair() }}>Sair</Botao>
           <Botao variante="secundario" onClick={fechar}>Cancelar</Botao>
@@ -185,33 +188,5 @@ function ConteudoSaldo({ fechar }: { fechar: () => void }) {
       </div>
       <SeletorData aberta={escolhendo} fechar={() => setEscolhendo(false)} valor={data} mudar={(d) => setData(d > h ? h : d)} />
     </div>
-  )
-}
-
-function FolhaInstalar({ aberta, fechar }: { aberta: boolean; fechar: () => void }) {
-  const info = instalacao()
-  return (
-    <Folha aberta={aberta} fechar={fechar} titulo="Instalar na tela inicial">
-      {info.instalado ? (
-        <p className="pt-1 text-texto-suave">O app já está instalado neste celular.</p>
-      ) : info.pedido ? (
-        <div className="flex flex-col gap-5 pt-1">
-          <p className="text-texto-suave">Fica com ícone próprio e abre direto no teclado de lançar.</p>
-          <Botao onClick={async () => { await info.pedido?.(); fechar() }}>Instalar</Botao>
-        </div>
-      ) : (
-        <ol className="flex flex-col gap-4 pt-2">
-          {(info.ios
-            ? ['Toque em Compartilhar, na barra do Safari.', 'Role e toque em Adicionar à Tela de Início.', 'Toque em Adicionar.']
-            : ['Abra o menu do navegador (os três pontos).', 'Toque em Instalar app ou Adicionar à tela inicial.', 'Confirme.']
-          ).map((passo, i) => (
-            <li key={i} className="flex gap-4">
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-destaque-suave text-sm font-semibold">{i + 1}</span>
-              <span className="pt-0.5">{passo}</span>
-            </li>
-          ))}
-        </ol>
-      )}
-    </Folha>
   )
 }

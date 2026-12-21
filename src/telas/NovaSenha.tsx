@@ -40,7 +40,7 @@ export function NovaSenha() {
         {conta ? (
           <form onSubmit={enviar} noValidate className="flex flex-col">
             <h1 className="pt-4 font-titulo text-[30px] leading-tight">Senha nova</h1>
-            <p className="mt-2 text-texto-suave">Para {conta.email}.</p>
+            <p className="mt-2 truncate text-texto-suave" title={conta.email}>Para {conta.email}.</p>
             <div className="mt-7">
               <Campo rotulo="Senha nova" type="password" autoComplete="new-password" value={senha} onChange={(e) => setSenha(e.target.value)} erro={erro} ajuda="Pelo menos 6 caracteres." />
             </div>

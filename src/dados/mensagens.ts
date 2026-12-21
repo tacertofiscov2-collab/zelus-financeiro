@@ -10,7 +10,6 @@ export function textoDoErro(erro: unknown): string {
     empresa_completa: 'Esta empresa já tem as duas pessoas.',
     sem_permissao: 'Sua sessão acabou. Entre de novo.',
     sem_internet: 'Sem internet. Confira a conexão e tente de novo.',
-    confirmar_email: 'Confirme o e-mail que enviamos e depois entre.',
     ja_lancada: 'Esta conta já foi lançada neste mês.',
     falhou: 'Não deu para continuar agora. Tente de novo.',
   }[motivo]

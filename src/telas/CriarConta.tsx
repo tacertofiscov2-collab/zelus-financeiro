@@ -10,18 +10,17 @@ import type { Convite } from '../dados/repositorio'
 import { textoDoErro } from '../dados/mensagens'
 
 const esquema = z.object({
-  nome: z.string().trim().min(1, 'Escreva o seu nome.').max(60, 'Use até 60 letras.'),
   email: z.email('Confira o e-mail.'),
   senha: z.string().min(6, 'A senha precisa de pelo menos 6 caracteres.').max(72, 'Use até 72 caracteres.'),
 })
 
-type Erros = { nome?: string; email?: string; senha?: string; geral?: string }
+type Erros = { email?: string; senha?: string; geral?: string }
 
 // Cada pessoa cria a própria conta. Quem chegou por convite vê para qual empresa vai entrar.
 export function CriarConta() {
   const { criarConta, verConvite } = useLoja()
   const navegar = useNavigate()
-  const [valor, setValor] = useState({ nome: '', email: '', senha: '' })
+  const [valor, setValor] = useState({ email: '', senha: '' })
   const [erros, setErros] = useState<Erros>({})
   const [enviando, setEnviando] = useState(false)
   const [convite, setConvite] = useState<Convite | null>(null)
@@ -38,17 +37,18 @@ export function CriarConta() {
 
   const enviar = async (e: FormEvent) => {
     e.preventDefault()
-    const limpo = { nome: valor.nome.trim(), email: valor.email.trim().toLowerCase(), senha: valor.senha }
+    const limpo = { email: valor.email.trim().toLowerCase(), senha: valor.senha }
     const r = esquema.safeParse(limpo)
     if (!r.success) {
       const c = r.error.flatten().fieldErrors
-      setErros({ nome: c.nome?.[0], email: limpo.email ? c.email?.[0] : 'Escreva o e-mail.', senha: c.senha?.[0] })
+      setErros({ email: limpo.email ? c.email?.[0] : 'Escreva o e-mail.', senha: c.senha?.[0] })
       return
     }
     setErros({})
     setEnviando(true)
     try {
-      await criarConta(limpo.nome, limpo.email, limpo.senha)
+      const nome = limpo.email.split('@')[0].slice(0, 60)
+      await criarConta(nome.charAt(0).toUpperCase() + nome.slice(1), limpo.email, limpo.senha)
     } catch (erro) {
       setErros({ geral: textoDoErro(erro) })
       setEnviando(false)
@@ -60,11 +60,10 @@ export function CriarConta() {
       <Voltar para="/entrar" />
       <form onSubmit={enviar} noValidate className="flex flex-col px-6 pb-8">
         <h1 className="pt-3 font-titulo text-[30px] leading-tight">Criar conta</h1>
-        <p className="mt-2 text-texto-suave">
+        <p className="mt-2 truncate text-texto-suave">
           {convite ? `Para entrar na ${convite.empresa}, a convite de ${convite.socio}.` : 'Cada pessoa cria a sua, com o próprio e‑mail.'}
         </p>
         <div className="mt-6 flex flex-col gap-3">
-          <Campo rotulo="Seu nome" autoComplete="given-name" autoCapitalize="words" value={valor.nome} onChange={mudar('nome')} erro={erros.nome} />
           <Campo rotulo="E-mail" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" value={valor.email} onChange={mudar('email')} erro={erros.email} />
           <Campo rotulo="Senha" type="password" autoComplete="new-password" value={valor.senha} onChange={mudar('senha')} erro={erros.senha} ajuda="Pelo menos 6 caracteres." />
         </div>

@@ -43,7 +43,7 @@ export interface Repositorio {
   aoMudar(avisar: () => void): () => void
 }
 
-export type Motivo = 'ja_existe' | 'nao_confere' | 'convite_invalido' | 'empresa_completa' | 'sem_permissao' | 'sem_internet' | 'confirmar_email' | 'ja_lancada' | 'falhou'
+export type Motivo = 'ja_existe' | 'nao_confere' | 'convite_invalido' | 'empresa_completa' | 'sem_permissao' | 'sem_internet' | 'ja_lancada' | 'falhou'
 
 export class ErroAcesso extends Error {
   motivo: Motivo
@@ -317,12 +317,3 @@ export function criarRepositorioLocal(prefixo = 'zelus:local', hoje: () => strin
     },
   }
 }
-
-// Empresa de exemplo: grava a empresa e as duas contas e entra como a primeira pessoa.
-export function prepararExemplo(prefixo: string, dados: EmpresaLocal, contasExemplo: Record<string, ContaLocal>, emailEntrar: string) {
-  gravar(`${prefixo}:contas`, contasExemplo)
-  gravar(`${prefixo}:empresas`, { [dados.empresa.id]: dados })
-  gravar(`${prefixo}:sessao`, emailEntrar)
-}
-
-export type { EmpresaLocal, ContaLocal }

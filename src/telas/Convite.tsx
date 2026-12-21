@@ -28,7 +28,7 @@ export function Convite() {
 
   if (conta && carregado && empresa) return <Navigate to="/" replace />
   if (convite === undefined || (conta && !carregado)) return <div className="h-dvh bg-fundo" aria-busy="true" />
-  if (conta && convite) return <Navigate to="/comecar" replace />
+  if (conta && convite) return <Navigate to="/" replace />
 
   return (
     <Layout abas={false}>
@@ -37,7 +37,7 @@ export function Convite() {
           <img src="/marca/logo.svg" alt="Zelus Planejados" className="size-[min(112px,15dvh)] self-center" />
           {convite ? (
             <div className="text-center">
-              <h1 className="font-titulo text-[28px] leading-tight">{convite.socio} chamou você para a {convite.empresa}</h1>
+              <h1 className="font-titulo text-[28px] leading-tight truncate">{convite.socio} chamou você para a {convite.empresa}</h1>
               <p className="mx-auto mt-3 max-w-[320px] text-texto-suave">Crie a sua conta com o seu e‑mail. Vocês veem os mesmos números da empresa e cada um lança no próprio nome.</p>
             </div>
           ) : (
@@ -54,7 +54,7 @@ export function Convite() {
               <Botao variante="secundario" onClick={() => navegar('/entrar')}>Já tenho conta</Botao>
             </>
           ) : (
-            <Botao onClick={() => navegar(conta ? '/comecar' : '/entrar', { replace: true })}>{conta ? 'Continuar' : 'Ir para o login'}</Botao>
+            <Botao onClick={() => navegar(conta ? '/' : '/entrar', { replace: true })}>{conta ? 'Continuar' : 'Ir para o login'}</Botao>
           )}
         </div>
       </div>

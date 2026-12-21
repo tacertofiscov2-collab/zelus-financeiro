@@ -130,7 +130,7 @@ export function LinhaLista({ rotulo, valor, detalhe, icone, abrir, forte = false
         <span className={`block ${forte ? 'font-semibold' : ''}`}>{rotulo}</span>
         {detalhe ? <span className="block text-sm text-texto-suave">{detalhe}</span> : null}
       </span>
-      {valor ? <span className={`max-w-[60%] text-right ${corValor}`}>{valor}</span> : null}
+      {valor ? <span className={`min-w-0 max-w-[60%] truncate text-right ${corValor}`}>{valor}</span> : null}
       {abrir && !semSeta ? <ChevronRight size={18} strokeWidth={1.75} className="shrink-0 text-texto-fraco" /> : null}
     </>
   )

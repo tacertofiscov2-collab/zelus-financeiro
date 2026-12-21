@@ -10,7 +10,7 @@ const CHAVE = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefine
 export const temSupabase = Boolean(URL_SB && CHAVE)
 
 let cliente: SupabaseClient | null = null
-function sb(): SupabaseClient {
+export function sb(): SupabaseClient {
   if (!cliente) {
     cliente = createClient(URL_SB!, CHAVE!, {
       auth: { storageKey: 'zelus:auth', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
@@ -90,11 +90,7 @@ export function criarRepositorioSupabase(): Repositorio {
         if (error.code === 'user_already_exists' || error.code === 'email_exists') throw new ErroAcesso('ja_existe')
         falha(error)
       }
-      // Projeto com confirmação de e-mail ligada não devolve sessão: tenta entrar para avisar direito.
-      if (!data.session) {
-        const r = await sb().auth.signInWithPassword({ email, password: senha })
-        if (r.error) throw new ErroAcesso(r.error.code === 'email_not_confirmed' ? 'confirmar_email' : 'ja_existe')
-      }
+      if (!data.session) throw new ErroAcesso('falhou')
     },
     async entrar(email, senha) {
       const { error } = await sb().auth.signInWithPassword({ email, password: senha })
