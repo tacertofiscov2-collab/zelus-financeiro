@@ -104,3 +104,6 @@ Decisão: o exemplo é gravado com a versão do app (muda a cada publicação: V
 ## 029 — Gravar logo depois de abrir o app
 Decisão: o app abre pela cópia do aparelho e busca o banco em seguida. Antes, quem gravava antes de essa busca terminar via "Só quem lançou pode alterar este lançamento" (a empresa ainda não tinha chegado); agora a camada do banco busca só a empresa na hora e grava (supabase.ts, `minhaEmpresa`). O aviso em tempo real também liga nesse caso. E toda gravação que deu certo atualiza a cópia do aparelho, para quem fecha e abre de novo ver o que acabou de fazer (Loja.tsx, `guardarCopia`).
 Por quê: achado na conferência do publicado com o banco de verdade (cadastro feito logo depois de abrir não gravava; ao abrir de novo, o funcionário, a luz e o lançamento da Ana sumiam por um instante). Nada muda na tela nem nas regras.
+
+## 030 — Simulação local reproduzível
+A simulação e a conferência usam o build local na porta 4173. O teste bloqueia o service worker para evitar cópia antiga e simula apenas o carregamento da telemetria da Vercel, ausente na prévia. O calendário do Playwright avança um dia a cada dez ações. As animações usam o relógio nativo da página para a duração dos movimentos não depender da data simulada. O total é a soma dos tempos reais de cada navegador, inclusive quando executados em paralelo. Sem nova dependência do projeto.

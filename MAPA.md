@@ -33,3 +33,12 @@ O índice completo de funções e componentes, com número de linha, fica em MAP
 - `scripts/gerar_mapa.py` — gera MAPA_CODIGO.md
 - `.github/workflows/ci.yml` — confere typecheck, testes e build a cada push
 - `.github/workflows/deploy.yml` — publica na Vercel: branch/PR → preview (link comentado no PR), main → produção; sem chaves, pula
+- `BUGS.md` — reprodução, gravidade, correção e testes das falhas encontradas
+- `src/dados/empresas.test.ts` — 500 empresas com semente fixa e contas independentes
+- `src/dados/limites.test.ts` — metas inválidas, restauração e salários na virada do mês
+- `ferramentas/simular_uso.py` — simulação local por tempo, motor, data, altura e semente
+- `ferramentas/acoes_uso.py` — cadastro, convite, alternância de usuário e operações pela interface
+- `ferramentas/acoes_fixas.py` — ações de funcionários e contas fixas
+- `ferramentas/conferir_saldos.py` — recálculo independente das telas em Python
+- `ferramentas/rodar_conferencia.py` — executa conferir3.py com os navegadores do Playwright
+- `entrega/simulacao/` — logs e capturas das falhas por execução
